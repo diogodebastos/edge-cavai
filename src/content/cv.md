@@ -12,6 +12,7 @@ Lead AI/ML Engineer and Manager in EY-Parthenon's AI Hub, with a Ph.D. in Physic
 Lisbon, 2026/05 - present | Manager, Lead AI/ML Engineer, AI Hub (Europe West)
 
 - Hands-on technical lead in EY-Parthenon's Europe West AI Hub, building agentic systems, LLM integrations and data pipelines at platform level: infrastructure that other teams and client applications depend on.
+- Tech lead and developer of full-stack React and Node.js client applications, built with agentic workflows.
 - Built and rolled out the firm's Model Context Protocol (MCP) server, taking it from prototype to a supported internal service with 30 users: 31 production tools (governed SQL data retrieval, document and knowledge search, financial-model automation, deliverable generation) served over streamable HTTP with OAuth / Entra ID single sign-on, used from Claude, Cursor, Codex and GitHub Copilot.
 - Run the server on Databricks Apps with Unity Catalog SQL warehouses, Vector Search, AI Gateway embeddings and MLflow usage tracing; IDE clients connect through an authenticated MCP proxy.
 - Client-facing on engagements with a global automotive manufacturer and a multinational consumer-goods company, including onsite work: scoping requirements and presenting solutions to technical and business stakeholders.
@@ -91,7 +92,7 @@ AI-native builds, shipped with Claude Code on Cloudflare's developer platform.
 - AI & LLMs: agentic systems, Model Context Protocol (MCP, FastMCP), Retrieval Augmented Generation, evaluation harnesses and guardrails, LangChain, Azure OpenAI, Llama 2, Weaviate, Claude Code, Codex, Cursor, speech-to-text, translation, text-to-speech
 - Machine learning & statistics: PyTorch, TensorFlow, Keras, scikit-learn, time-series forecasting (LSTM, CNN, Temporal Fusion Transformer), boosted decision trees, genetic programming, causal inference, Bayesian analysis, quadratic programming, risk control
 - Data & platforms: Databricks (Apps, Unity Catalog, Vector Search, MLflow), Azure, SQL, MySQL, Oracle, Pandas, NumPy, Matplotlib, Seaborn, data pipelines, MLOps
-- Programming: Python, SQL, C++, TypeScript / JavaScript, Bash, R, MATLAB
+- Programming: Python, SQL, C++, TypeScript / JavaScript, React, Node.js, Bash, R, MATLAB
 - Delivery & communication: client scoping and onsite delivery, pre-sales demos and pitches, CI/CD with GitHub Actions, technical writing, conference speaking, mentoring
 - Languages: Portuguese (native), English (fluent), Spanish (professional working proficiency)
 
