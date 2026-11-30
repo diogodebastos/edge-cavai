@@ -30,6 +30,7 @@ Lisbon, 2022/09 - 2025/08 | Senior Data Scientist & Quantitative Analyst
 
 - Reduced short-term price forecast error from 15% to 5% by combining LSTM, CNN, and Temporal Fusion Transformer models implemented in Python with PyTorch and SQL-backed data pipelines.
 - Designed portfolio optimisation and algorithmic trading frameworks that improved gross margin by 30%, integrating ML outputs into decision workflows for trading and risk teams.
+- Built Power BI reports and dashboards on semantic models so business stakeholders could act on forecasting and trading analytics.
 - Migrated analytics from MATLAB and R to a Python ecosystem, formalising code efficiency, scalability, and reproducibility for globally distributed stakeholders.
 - Deployed predictive services and analytical applications on Databricks to meet availability, monitoring, and scalability requirements.
 - Built LLM-powered assistants using Azure OpenAI, Llama 2, Retrieval Augmented Generation, Weaviate, and LangChain to automate report generation and data interpretation, including PoCs for report automation and research summarisation. Cut manual review time by >40%.
@@ -91,7 +92,7 @@ AI-native builds, shipped with Claude Code on Cloudflare's developer platform.
 - Cloudflare developer platform: Workers, Workers AI, AI Gateway, Pages and Pages Functions, D1, KV, R2, Durable Objects, Queues, Cron Triggers, Radar API, Wrangler, Terraform (Cloudflare provider, PoC)
 - AI & LLMs: agentic systems, Model Context Protocol (MCP, FastMCP), Retrieval Augmented Generation, evaluation harnesses and guardrails, LangChain, Azure OpenAI, Llama 2, Weaviate, Claude Code, Codex, Cursor, speech-to-text, translation, text-to-speech
 - Machine learning & statistics: PyTorch, TensorFlow, Keras, scikit-learn, time-series forecasting (LSTM, CNN, Temporal Fusion Transformer), boosted decision trees, genetic programming, causal inference, Bayesian analysis, quadratic programming, risk control
-- Data & platforms: Databricks (Apps, Unity Catalog, Vector Search, MLflow), Azure, SQL, MySQL, Oracle, Pandas, NumPy, Matplotlib, Seaborn, data pipelines, MLOps
+- Data & platforms: Databricks (Apps, Unity Catalog, Vector Search, MLflow), Azure, SQL, Power BI (reports, semantic models), Tableau, Looker, MySQL, Oracle, Pandas, NumPy, Matplotlib, Seaborn, data pipelines, MLOps
 - Programming: Python, SQL, C++, TypeScript / JavaScript, React, Node.js, Bash, R, MATLAB
 - Delivery & communication: client scoping and onsite delivery, pre-sales demos and pitches, CI/CD with GitHub Actions, technical writing, conference speaking, mentoring
 - Languages: Portuguese (native), English (fluent), Spanish (professional working proficiency)

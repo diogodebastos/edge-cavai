@@ -4,10 +4,11 @@ dist/
 .dev.vars
 .DS_Store
 
-# Cloudflare job hunt: private workspace, tracker and skills
+# Cloudflare job hunt: private workspace and tracker
 cloudflare/
-.claude/skills/apply-cf/
-.claude/skills/update-linkedin/
 
-# Cloudflare hunt tracker launcher skill
-.claude/skills/cf-hunt/
+# Claude Code: local config and private job-hunt skills
+.claude/
+
+# Playwright MCP captures (may show logged-in pages)
+.playwright-mcp/
