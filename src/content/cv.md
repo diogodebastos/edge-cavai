@@ -13,7 +13,7 @@ Lisbon, 2026/05 - present | Manager, Lead AI/ML Engineer, AI Hub (Europe West)
 
 - Hands-on technical lead in EY-Parthenon's Europe West AI Hub, building agentic systems, LLM integrations and data pipelines at platform level: infrastructure that other teams and client applications depend on.
 - Tech lead and developer of full-stack React and Node.js client applications, built with agentic workflows.
-- Built and rolled out the firm's Model Context Protocol (MCP) server, taking it from prototype to a supported internal service with 30 users: 31 production tools (governed SQL data retrieval, document and knowledge search, financial-model automation, deliverable generation) served over streamable HTTP with OAuth / Entra ID single sign-on, used from Claude, Cursor, Codex and GitHub Copilot.
+- Built and rolled out the firm's Model Context Protocol (MCP) server, taking it from prototype to a supported internal service with 50 users: production tools for governed SQL data retrieval, document and knowledge search, financial-model automation and deliverable generation, served over streamable HTTP with OAuth / Entra ID single sign-on, used from Claude, Cursor, Codex and GitHub Copilot.
 - Run the server on Databricks Apps with Unity Catalog SQL warehouses, Vector Search, AI Gateway embeddings and MLflow usage tracing; IDE clients connect through an authenticated MCP proxy.
 - Client-facing on engagements with a global automotive manufacturer and a multinational consumer-goods company, including onsite work: scoping requirements and presenting solutions to technical and business stakeholders.
 - Pre-sales: build pitch demos and proofs of concept, present them in client pitches, and equip other EY consultants to take AI offerings to their clients.
