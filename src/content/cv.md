@@ -11,17 +11,15 @@ Lead AI/ML Engineer and Manager in EY-Parthenon's AI Hub, with a Ph.D. in Physic
 ### [EY-Parthenon](https://www.ey.com/en_gl/services/strategy/parthenon)
 Lisbon, 2026/05 - present | Manager, Lead AI/ML Engineer, AI Hub (Europe West)
 
-- Hands-on technical lead in EY-Parthenon's Europe West AI Hub, building agentic systems, LLM integrations and data pipelines at platform level: infrastructure that other teams and client applications depend on.
 - Building the AI Hub's AI platform: it records meetings and turns them into tasks that agents and people work on together, hosts the applications the team develops, enforces internal and client data-access permissions, and orchestrates multiple agents.
-- Building an end-to-end agentic data application on Databricks (Lakehouse, Lakeflow, Genie, notebooks, compute and app hosting): a client uploads any kind of data, data-quality agents check it and design the Lakeflow pipelines, a data-scientist agent runs the analysis and a data-analyst agent writes up the insights. A human stays in the loop at the level they choose: fully automatic, verifying each step, or editing the generated notebook code.
-- Tech lead and developer of full-stack React and Node.js client applications, built with agentic workflows.
-- Built and rolled out the firm's Model Context Protocol (MCP) server, taking it from prototype to a supported internal service with 50 users: production tools for governed SQL data retrieval, document and knowledge search, financial-model automation and deliverable generation, served over streamable HTTP with OAuth / Entra ID single sign-on, used from Claude, Cursor, Codex and GitHub Copilot.
-- Run the server on Databricks Apps with Unity Catalog SQL warehouses, Vector Search, AI Gateway embeddings and MLflow usage tracing; IDE clients connect through an authenticated MCP proxy.
+- Building an end-to-end agentic data application on Databricks (Lakehouse, Lakeflow, Genie, notebooks): a client uploads any data, data-quality agents check it and design the Lakeflow pipelines, then data-scientist and data-analyst agents run the analysis and write up the insights. The human picks the level of control: fully automatic, verify each step, or edit the notebook code.
+- Built and rolled out the firm's Model Context Protocol (MCP) server, from prototype to a supported internal service with 50 users: tools for governed SQL data retrieval, document and knowledge search, financial-model automation and deliverable generation, behind OAuth / Entra ID single sign-on on Databricks Apps, used from Claude, Cursor, Codex and GitHub Copilot.
+- Designed and deployed production agents that automate research, document analysis and client deliverables, with tool use, retrieval, evaluation harnesses and guardrails for reliability and cost control.
+- Hands-on technical lead at platform level: agentic systems, LLM integrations and data pipelines that other teams and client applications depend on; tech lead on full-stack React and Node.js client applications built with agentic workflows.
 - Client-facing on engagements with a global automotive manufacturer and a multinational consumer-goods company, including onsite work: scoping requirements and presenting solutions to technical and business stakeholders.
 - Pre-sales: build pitch demos and proofs of concept, present them in client pitches, and equip other EY consultants to take AI offerings to their clients.
-- Designed and deployed production agents that automate research, document analysis, and client deliverables, including tool use, retrieval, evaluation harnesses, and guardrails for reliability and cost control.
-- Applied causal inference (difference-in-differences, synthetic control, uplift modelling) and Bayesian models for sparse-data estimation and forecasting, giving clients defensible effect estimates with credible intervals rather than point estimates.
-- Line manager for an AI-first team of 3-5 engineers: formal performance reviews, regular 1:1s, technical direction, code and model review, interviewing, onboarding and mentoring, and delivery from scoping to production handover.
+- Applied causal inference (difference-in-differences, synthetic control, uplift modelling) and Bayesian models to give clients defensible effect estimates with credible intervals.
+- Line manager for an AI-first team of 3-5 engineers: formal performance reviews, 1:1s, technical direction, code and model review, interviewing and mentoring.
 
 ### [EDP](https://www.edp.com)
 Lisbon, 2025/09 - 2026/05 | Market Modeling Senior Specialist, Global Energy Management Trading Modelling
@@ -94,7 +92,7 @@ AI-native builds, shipped with Claude Code on Cloudflare's developer platform.
 - Cloudflare developer platform: Workers, Workers AI, AI Gateway, Pages and Pages Functions, D1, KV, R2, Durable Objects, Queues, Cron Triggers, Radar API, Wrangler, Terraform (Cloudflare provider, PoC)
 - AI & LLMs: agentic systems, multi-agent orchestration, human-in-the-loop workflows, Model Context Protocol (MCP, FastMCP), Retrieval Augmented Generation, evaluation harnesses and guardrails, LangChain, Azure OpenAI, Llama 2, Weaviate, Claude Code, Codex, Cursor, speech-to-text, translation, text-to-speech
 - Machine learning & statistics: PyTorch, TensorFlow, Keras, scikit-learn, time-series forecasting (LSTM, CNN, Temporal Fusion Transformer), boosted decision trees, genetic programming, causal inference, Bayesian analysis, quadratic programming, risk control
-- Data & platforms: Databricks (Apps, Unity Catalog, Vector Search, MLflow, Lakehouse, Lakeflow, Genie), Azure, SQL, Power BI (reports, semantic models), Tableau, Looker, MySQL, Oracle, Pandas, NumPy, Matplotlib, Seaborn, data pipelines, MLOps
+- Data & platforms: Databricks (Apps, Unity Catalog, Vector Search, MLflow, Lakeflow, Genie), Azure, SQL, Power BI (reports, semantic models), Tableau, Looker, MySQL, Oracle, Pandas, NumPy, Matplotlib, Seaborn, data pipelines, MLOps
 - Programming: Python, SQL, C++, TypeScript / JavaScript, React, Node.js, Bash, R, MATLAB
 - Delivery & communication: client scoping and onsite delivery, pre-sales demos and pitches, CI/CD with GitHub Actions, technical writing, conference speaking, mentoring
 - Languages: Portuguese (native), English (fluent), Spanish (professional working proficiency)
