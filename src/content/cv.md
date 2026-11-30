@@ -13,11 +13,11 @@ Lisbon, 2026/05 - present | Manager, Lead AI/ML Engineer, AI Hub (Europe West)
 
 - Building the AI Hub's AI platform: it records meetings and turns them into tasks that agents and people work on together, hosts the applications the team develops, enforces internal and client data-access permissions, and orchestrates multiple agents.
 - Building an end-to-end agentic data application on Databricks (Lakehouse, Lakeflow, Genie, notebooks): a client uploads any data, data-quality agents check it and design the Lakeflow pipelines, then data-scientist and data-analyst agents run the analysis and write up the insights. The human picks the level of control: fully automatic, verify each step, or edit the notebook code.
-- Built and rolled out the firm's Model Context Protocol (MCP) server, from prototype to a supported internal service with 50 users: tools for governed SQL data retrieval, document and knowledge search, financial-model automation and deliverable generation, behind OAuth / Entra ID single sign-on on Databricks Apps, used from Claude, Cursor, Codex and GitHub Copilot.
-- Designed and deployed production agents that automate research, document analysis and client deliverables, with tool use, retrieval, evaluation harnesses and guardrails for reliability and cost control.
-- Hands-on technical lead at platform level: agentic systems, LLM integrations and data pipelines that other teams and client applications depend on; tech lead on full-stack React and Node.js client applications built with agentic workflows.
-- Client-facing on engagements with a global automotive manufacturer and a multinational consumer-goods company, including onsite work: scoping requirements and presenting solutions to technical and business stakeholders.
-- Pre-sales: build pitch demos and proofs of concept, present them in client pitches, and equip other EY consultants to take AI offerings to their clients.
+- Built and rolled out the firm's Model Context Protocol (MCP) server, from prototype to a supported internal service with 50 users: tools for governed SQL data retrieval, document and knowledge search, financial-model automation and deliverable generation, with single sign-on, on Databricks Apps, used from Claude, Cursor, Codex and GitHub Copilot.
+- Designed and deployed production agents that automate research, document analysis and client deliverables, with evaluation harnesses and guardrails.
+- Tech lead at platform level: agentic systems, LLM integrations and data pipelines that other teams depend on, plus full-stack React and Node.js client applications.
+- Client-facing on engagements with a global automotive manufacturer and a multinational consumer-goods company, onsite included: scoping requirements and presenting solutions to stakeholders.
+- Pre-sales: build pitch demos and proofs of concept, present them to clients, and equip other EY consultants to sell AI offerings.
 - Applied causal inference (difference-in-differences, synthetic control, uplift modelling) and Bayesian models to give clients defensible effect estimates with credible intervals.
 - Line manager for an AI-first team of 3-5 engineers: formal performance reviews, 1:1s, technical direction, code and model review, interviewing and mentoring.
 
