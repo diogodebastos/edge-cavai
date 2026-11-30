@@ -5,13 +5,15 @@ Lisbon, Portugal | [diogodebastos.com](https://diogodebastos.com) | [diogodebast
 👉 [try talking with my CV](https://diogodebastos.com/)
 
 ## Summary 📜 
-Lead AI/ML Engineer and Manager in EY-Parthenon's AI Hub, with a Ph.D. in Physics from the CMS experiment at CERN and hands-on machine learning since 2018 across research and industry. I build and run the firm's Model Context Protocol (MCP) server and production AI agents, and I work directly with clients, from pitch demos and scoping to onsite delivery. Before EY-Parthenon, I spent nearly four years at EDP shipping forecasting and trading-optimisation models into production and building LLM assistants for trading and risk teams. I pair rigorous statistics (causal inference, Bayesian modelling) with production engineering, and I build on Cloudflare's developer platform (Workers, Workers AI, Durable Objects, D1) in my own time.
+Lead AI/ML Engineer and Manager in EY-Parthenon's AI Hub, with a Ph.D. in Physics from the CMS experiment at CERN and hands-on machine learning since 2018 across research and industry. I build the hub's AI platform, the firm's Model Context Protocol (MCP) server and production AI agents, and I work directly with clients, from pitch demos and scoping to onsite delivery. Before EY-Parthenon, I spent nearly four years at EDP shipping forecasting and trading-optimisation models into production and building LLM assistants for trading and risk teams. I pair rigorous statistics (causal inference, Bayesian modelling) with production engineering, and I build on Cloudflare's developer platform (Workers, Workers AI, Durable Objects, D1) in my own time.
 
 ## Work experience 💻 
 ### [EY-Parthenon](https://www.ey.com/en_gl/services/strategy/parthenon)
 Lisbon, 2026/05 - present | Manager, Lead AI/ML Engineer, AI Hub (Europe West)
 
 - Hands-on technical lead in EY-Parthenon's Europe West AI Hub, building agentic systems, LLM integrations and data pipelines at platform level: infrastructure that other teams and client applications depend on.
+- Building the AI Hub's AI platform: it records meetings and turns them into tasks that agents and people work on together, hosts the applications the team develops, enforces internal and client data-access permissions, and orchestrates multiple agents.
+- Building an end-to-end agentic data application on Databricks (Lakehouse, Lakeflow, Genie, notebooks, compute and app hosting): a client uploads any kind of data, data-quality agents check it and design the Lakeflow pipelines, a data-scientist agent runs the analysis and a data-analyst agent writes up the insights. A human stays in the loop at the level they choose: fully automatic, verifying each step, or editing the generated notebook code.
 - Tech lead and developer of full-stack React and Node.js client applications, built with agentic workflows.
 - Built and rolled out the firm's Model Context Protocol (MCP) server, taking it from prototype to a supported internal service with 50 users: production tools for governed SQL data retrieval, document and knowledge search, financial-model automation and deliverable generation, served over streamable HTTP with OAuth / Entra ID single sign-on, used from Claude, Cursor, Codex and GitHub Copilot.
 - Run the server on Databricks Apps with Unity Catalog SQL warehouses, Vector Search, AI Gateway embeddings and MLflow usage tracing; IDE clients connect through an authenticated MCP proxy.
@@ -90,9 +92,9 @@ AI-native builds, shipped with Claude Code on Cloudflare's developer platform.
 ## Skills 💫 
 
 - Cloudflare developer platform: Workers, Workers AI, AI Gateway, Pages and Pages Functions, D1, KV, R2, Durable Objects, Queues, Cron Triggers, Radar API, Wrangler, Terraform (Cloudflare provider, PoC)
-- AI & LLMs: agentic systems, Model Context Protocol (MCP, FastMCP), Retrieval Augmented Generation, evaluation harnesses and guardrails, LangChain, Azure OpenAI, Llama 2, Weaviate, Claude Code, Codex, Cursor, speech-to-text, translation, text-to-speech
+- AI & LLMs: agentic systems, multi-agent orchestration, human-in-the-loop workflows, Model Context Protocol (MCP, FastMCP), Retrieval Augmented Generation, evaluation harnesses and guardrails, LangChain, Azure OpenAI, Llama 2, Weaviate, Claude Code, Codex, Cursor, speech-to-text, translation, text-to-speech
 - Machine learning & statistics: PyTorch, TensorFlow, Keras, scikit-learn, time-series forecasting (LSTM, CNN, Temporal Fusion Transformer), boosted decision trees, genetic programming, causal inference, Bayesian analysis, quadratic programming, risk control
-- Data & platforms: Databricks (Apps, Unity Catalog, Vector Search, MLflow), Azure, SQL, Power BI (reports, semantic models), Tableau, Looker, MySQL, Oracle, Pandas, NumPy, Matplotlib, Seaborn, data pipelines, MLOps
+- Data & platforms: Databricks (Apps, Unity Catalog, Vector Search, MLflow, Lakehouse, Lakeflow, Genie), Azure, SQL, Power BI (reports, semantic models), Tableau, Looker, MySQL, Oracle, Pandas, NumPy, Matplotlib, Seaborn, data pipelines, MLOps
 - Programming: Python, SQL, C++, TypeScript / JavaScript, React, Node.js, Bash, R, MATLAB
 - Delivery & communication: client scoping and onsite delivery, pre-sales demos and pitches, CI/CD with GitHub Actions, technical writing, conference speaking, mentoring
 - Languages: Portuguese (native), English (fluent), Spanish (professional working proficiency)
