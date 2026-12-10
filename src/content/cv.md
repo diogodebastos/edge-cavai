@@ -5,21 +5,19 @@ Lisbon, Portugal | [diogodebastos.com](https://diogodebastos.com) | [diogodebast
 [try talking with my CV](https://diogodebastos.com/)
 
 ## Summary
-Lead AI/ML Engineer and Manager in EY-Parthenon's AI Hub, with a Ph.D. in Physics from the CMS experiment at CERN and hands-on machine learning since 2018 across research and industry. I build the hub's AI platform, the firm's Model Context Protocol (MCP) server and production AI agents, and I work directly with clients, from pitch demos and scoping to onsite delivery. Before EY-Parthenon, I spent nearly four years at EDP shipping forecasting and trading-optimisation models into production and building LLM assistants for trading and risk teams. I pair rigorous statistics (causal inference, Bayesian modelling) with production engineering, and I build on Cloudflare's developer platform (Workers, Workers AI, Durable Objects, D1) in my own time.
+AI/ML engineer with a Ph.D. in Physics (research in the CMS experiment at CERN) and hands-on machine learning since 2018 across research and industry. At EY-Parthenon I am tech lead at platform level and line manager of 3-5 engineers: I built the firm's Model Context Protocol (MCP) server from prototype to a supported service with 50 users, and I deploy production agents with evaluation harnesses and guardrails. At EDP I cut short-term price forecast error from 15% to 5% with deep-learning models and designed trading frameworks that improved gross margin by 30% in live trading. In my own time I build open-source agent tools on Cloudflare's developer platform.
 
-## Work experience
+## Experience
 ### [EY-Parthenon](https://www.ey.com/en_gl/services/strategy/parthenon)
 Lisbon, 2026/05 - present | Manager, Lead AI/ML Engineer, AI Hub (Europe West)
 
-- Building the AI Hub's AI platform: it records meetings and turns them into tasks that agents and people work on together, hosts the applications the team develops, enforces internal and client data-access permissions, and orchestrates multiple agents.
-- Building an end-to-end agentic data application on Databricks (Lakehouse, Lakeflow, Genie, notebooks): a client uploads any data, data-quality agents check it and design the Lakeflow pipelines, then data-scientist and data-analyst agents run the analysis and write up the insights. The human picks the level of control: fully automatic, verify each step, or edit the notebook code.
-- Built and rolled out the firm's Model Context Protocol (MCP) server, from prototype to a supported internal service with 50 users: tools for governed SQL data retrieval, document and knowledge search, financial-model automation and deliverable generation, with single sign-on, on Databricks Apps, used from Claude, Cursor, Codex and GitHub Copilot.
-- Designed and deployed production agents that automate research, document analysis and client deliverables, with evaluation harnesses and guardrails.
-- Tech lead at platform level: agentic systems, LLM integrations and data pipelines that other teams depend on, plus full-stack React and Node.js client applications.
-- Client-facing on engagements with a global automotive manufacturer and a multinational consumer-goods company, onsite included: scoping requirements and presenting solutions to stakeholders.
-- Pre-sales: build pitch demos and proofs of concept, present them to clients, and equip other EY consultants to sell AI offerings.
-- Applied causal inference (difference-in-differences, synthetic control, uplift modelling) and Bayesian models to give clients defensible effect estimates with credible intervals.
-- Line manager for an AI-first team of 3-5 engineers: formal performance reviews, 1:1s, technical direction, code and model review, interviewing and mentoring.
+- Built the firm's MCP server in Python (FastMCP) and took it from prototype to a supported internal service with 50 users, mostly consultants: governed SQL data retrieval, document and knowledge search, financial-model automation and deliverable generation, with single sign-on and automated tests, on Databricks Apps. Used from Claude, Cursor, Codex and GitHub Copilot.
+- Designed and deployed production agents that automate research, document analysis and client deliverables, with tool use, retrieval, evaluation harnesses, and guardrails for reliability and cost control.
+- Building an AI platform: it records meetings and turns them into tasks that agents and people work on together, hosts the applications the team develops, respects internal and client data-access permissions, and orchestrates multiple agents.
+- Building an end-to-end agentic data application on Databricks (Lakehouse, Lakeflow, Genie, notebooks): a client uploads any data, data-quality agents check it and design the pipelines, then data-scientist and data-analyst agents run the analysis and write up the insights. The human picks the level of control: fully automatic, verify each step, or edit the notebook code.
+- Tech lead at platform level and line manager of 3-5 engineers: agentic systems, LLM integrations and data pipelines that other teams depend on, full-stack React and Node.js (TypeScript) client applications, technical direction, code and model review, interviewing, formal performance reviews and 1:1s.
+- Applied causal inference (difference-in-differences, synthetic control, uplift modelling) for clients where experimentation is impossible, and built Bayesian models and hypothesis tests that give estimates with credible intervals from sparse data.
+- Client-facing on engagements with a global automotive manufacturer and a multinational consumer-goods company, onsite included: scoped requirements, presented solutions to stakeholders, built pitch demos and proofs of concept, and helped other EY consultants prepare their pre-sales.
 
 ### [EDP](https://www.edp.com)
 Lisbon, 2025/09 - 2026/05 | Market Modeling Senior Specialist, Global Energy Management Trading Modelling
@@ -28,54 +26,41 @@ Lisbon, 2025/09 - 2026/05 | Market Modeling Senior Specialist, Global Energy Man
 
 Lisbon, 2022/09 - 2025/08 | Senior Data Scientist & Quantitative Analyst
 
-- Reduced short-term price forecast error from 15% to 5% by combining LSTM, CNN, and Temporal Fusion Transformer models implemented in Python with PyTorch and SQL-backed data pipelines.
-- Designed portfolio optimisation and algorithmic trading frameworks that improved gross margin by 30%, integrating ML outputs into decision workflows for trading and risk teams.
-- Built Power BI reports and dashboards on semantic models so business stakeholders could act on forecasting and trading analytics.
-- Migrated analytics from MATLAB and R to a Python ecosystem, formalising code efficiency, scalability, and reproducibility for globally distributed stakeholders.
-- Deployed predictive services and analytical applications on Databricks to meet availability, monitoring, and scalability requirements.
-- Built LLM-powered assistants using Azure OpenAI, Llama 2, Retrieval Augmented Generation, Weaviate, and LangChain to automate report generation and data interpretation, including PoCs for report automation and research summarisation. Cut manual review time by >40%.
-- Wrote formal performance reviews for the colleagues I led, mentored colleagues on MLOps practices, supervised a master’s thesis on deep learning for price forecasting, and acted as product lead for ML, optimisation, and trading initiatives.
+- Reduced short-term price forecast error (sMAPE) from 15% to 5% with LSTM, CNN and Temporal Fusion Transformer models trained in PyTorch on SQL-backed data pipelines, and supervised a [master's thesis](https://fenix.tecnico.ulisboa.pt/cursos/mecd/dissertacao/283828618791187) on the Temporal Fusion Transformer.
+- Designed portfolio-optimisation and algorithmic-trading frameworks that improved gross margin by 30% in live trading, integrating ML outputs into trading and risk workflows. When strategies that were very profitable in backtest overfitted the past and failed live, introduced shadow booking and faster live adaptation.
+- Cut manual review time by more than 40% with LLM assistants for report generation and data interpretation (Azure OpenAI, Llama 2, Retrieval-Augmented Generation, Weaviate, LangChain), ending the daily overtime the work used to take; some at proof-of-concept stage.
+- Deployed predictive services and analytical applications on Databricks, migrated analytics from MATLAB and R to Python for globally distributed stakeholders, and built Power BI reports and dashboards on semantic models.
+- Reviewed colleagues in EDP's formal performance cycle, mentored colleagues on MLOps, and was product lead for ML, optimisation and trading initiatives.
+
+### [CMS Experiment at CERN](https://home.cern/)
+Lisbon, 2018/01 - 2023/07 | Ph.D. Researcher (LIP Lisbon)
+
+- Built C++ analysis frameworks, boosted decision trees (ROOT TMVA) and TensorFlow neural networks to classify LHC-scale proton-proton collision data in a search for supersymmetry, published as JHEP06(2023)060.
+- Performed Bayesian statistical analyses to set limits on top-squark pair production at low masses, managing class imbalance and detector noise; the analysis ended in a null-hypothesis test.
+- Experimented with Variational Quantum Classifiers and Quantum GANs (Python, PennyLane, Qiskit) for Monte Carlo data augmentation.
+- Took CMS computing-operations shifts (monitoring grid jobs and data transfers, ticketing, incident follow-up) and supported the Lisbon WLCG Tier-2 site.
+- Tested and calibrated ASICs for the CMS Timing Detector upgrade, mentored junior researchers and organised STEM outreach.
 
 ### Qold
 Coimbra, 2016/10 - 2017/06 | Co-founder, Hardware & Business Development
 
-- Co-founded a cold-chain IoT startup spun out of my M.Sc. thesis R&D at [Whitesmith](https://www.whitesmith.co/), managing product strategy, client acquisition, and data-driven validation of market needs.
-- Built sensor-to-cloud monitoring across 24 devices, integrating wireless communications (2.1 GHz/433 MHz), embedded prototyping (Arduino, Raspberry Pi), and analytics (SQLite, MATLAB).
-- Designed low-power PCBs with Altium and coordinated with engineers and customers to deliver reliable hardware deployments.
+- Co-founded a cold-chain IoT startup spun out of M.Sc. thesis R&D at [Whitesmith](https://www.whitesmith.co/), covering product strategy, client acquisition and market validation.
+- Built sensor-to-cloud monitoring across 24 devices (2.1 GHz/433 MHz; Arduino, Raspberry Pi; SQLite, MATLAB) and designed low-power PCBs in Altium.
 
 ### [jeKnowledge](https://jeknowledge.pt/)
-Coimbra, 2015/02 - 2016/02 | Chief Executive and Innovation Officer
+Coimbra, 2014/01 - 2016/02 | Chief Executive and Innovation Officer, earlier Communications Manager
 
-- Expanded the non-profit tech organisation from 10 to 30 members by redesigning recruitment and leadership development.
-- Directed rebranding, launched a summer academy focused on programming and hardware, and created networking events linking academia with startups.
-- Oversaw hackathons and community programs, honing stakeholder communication and execution under tight timelines.
-
-Coimbra, 2014/01 - 2015/01 | Communications Manager
-
-## Research
-
-### [CERN](https://home.cern/)
-Lisbon, 2018/01 - 2023/07 | Ph.D. Researcher, CMS Experiment (LIP Lisbon)
-
-- Researched high energy physics and quantum machine learning in the CMS experiment: advanced supersymmetry searches by building C++ frameworks, boosted decision trees (ROOT TMVA), and TensorFlow neural networks to classify proton-proton collision data.
-- Performed Bayesian statistical analyses to set stringent limits on top squark pair production cross sections at low masses, managing class imbalance and detector noise.
-- Experimented with Variational Quantum Classifiers and Quantum GANs (Python, PennyLane, Qiskit) to accelerate Monte Carlo data augmentation.
-- Took CMS computing-operations shifts, monitoring grid jobs and data transfers across the Worldwide LHC Computing Grid, ticketing issues and following incidents through to resolution, and supported the Lisbon WLCG Tier-2 site.
-- Tested and calibrated ASICs for the CMS Timing Detector upgrade.
-- Mentored junior researchers and organised outreach events to promote STEM education.
+- Grew the organisation from 10 to 30 members, rebranded it, launched a summer academy and ran hackathons.
 
 ## [Projects](https://diogodebastos.com/vibe-coding)
 
-AI-native builds, shipped with Claude Code on Cloudflare's developer platform.
+Built AI-native with Claude Code; most run on Cloudflare's developer platform.
 
+- [FisicAI](https://fisicai.diogobastos.workers.dev/): open-source agentic harness for high-energy physics that searches INSPIRE-HEP and arXiv, downloads published HEPData likelihoods and reruns pyhf inference; it reproduces the published CLs of an ATLAS search exactly.
+- [Lax](https://lax.diogodebastos.com/demo): open-source pixel companion for Claude Code on a phone: shows every session live, relays permission prompts and takes voice commands, reached through a Cloudflare Tunnel behind Cloudflare Access. It turns what it could not do into issues and builds them as pull requests that wait for a human merge.
+- [binding-doctor](https://github.com/diogodebastos/binding-doctor): TypeScript CLI and MCP server that reconciles Cloudflare bindings across code, Wrangler config and the live account (D1, KV, R2, Queues, Vectorize), with a three-way diff and an idempotent apply over the Cloudflare API.
 - [Edge Guard](https://edge-guard.diogodebastos.com/): the diogodebastos.com zone and an app Worker managed with Terraform (PoC): WAF custom rules, rate limiting, Bot Fight Mode, cache rules, zone TLS settings and Turnstile, with a Workers AI assistant that explains rules and drafts new ones as Terraform.
-- [Lax](https://lax.diogodebastos.com/demo): open-source pixel companion for Claude Code on an old phone: shows every session live, relays permission prompts and takes voice commands, reached through a Cloudflare Tunnel behind Cloudflare Access. It turns what it could not do into issues and builds them as pull requests for me to merge.
-- [binding-doctor](https://github.com/diogodebastos/binding-doctor): open-source CLI and MCP server that reconciles Cloudflare bindings across code, Wrangler config, and the live account (D1, KV, R2, Queues, Vectorize), with an idempotent diff / plan / apply loop over the Cloudflare API.
-- [AI Bot Activity](https://cf-ai-bot-globe.pages.dev/): 3D globe of AI-crawler traffic by country from the Cloudflare Radar API, with a Pages Functions proxy that keeps the API token server-side and caches responses.
-- [Velvet Blum](https://velvet-blum.pages.dev/): a social network with no algorithm and no ads. Workers API on D1, KV, and R2; Durable Objects (SQLite) with WebSocket fan-out; cron triggers; end-to-end encrypted DMs (X25519, Argon2id, libsodium).
-- [LLM Circuits](https://llm-circuits.diogobastos.workers.dev/): Workers AI playground that wires LLMs like circuit components, with AI Gateway caching, rate limiting, and per-call cost telemetry.
-- [FisicAI](https://fisicai.diogobastos.workers.dev/): open-source agentic harness for high energy physics that searches INSPIRE-HEP and arXiv, downloads published HEPData likelihoods, and reruns pyhf inference to reproduce LHC results.
-- [edge-cavai](https://diogodebastos.com/): personal site with a CV chatbot and blog on Cloudflare Workers (Hono, TypeScript), deployed by GitHub Actions with a pre-rendered PDF CV.
+- Also on Cloudflare: [Velvet Blum](https://velvet-blum.pages.dev/) (Workers API on D1, KV and R2; Durable Objects with WebSocket fan-out; end-to-end encrypted DMs), [LLM Circuits](https://llm-circuits.diogobastos.workers.dev/) (Workers AI playground with AI Gateway caching, rate limiting and per-call cost telemetry), [AI Bot Activity](https://cf-ai-bot-globe.pages.dev/) (Radar API, with a Pages Functions proxy that keeps the token server-side) and [this site](https://diogodebastos.com/) (Hono, TypeScript, CV chatbot).
 
 ## Education
 
@@ -84,30 +69,25 @@ AI-native builds, shipped with Claude Code on Cloudflare's developer platform.
 
 ## Publications
 
-- 2023/06/12 - The CMS Collaboration, “Search for top squarks in the four-body decay mode with single lepton final states in proton-proton collisions at the Large Hadron Collider” [JHEP06(2023)060](https://doi.org/10.1007/JHEP06(2023)060)
-- Bastos, D. “Using Variational Quantum Algorithms and Quantum Generative Adversarial Networks for Supersymmetry in High‑Energy Physics” (internal paper)
+- 2023/06/12 - The CMS Collaboration, “Search for top squarks in the four-body decay mode with single lepton final states in proton-proton collisions at the Large Hadron Collider”, [JHEP06(2023)060](https://doi.org/10.1007/JHEP06(2023)060)
+- Bastos, D., “Using Variational Quantum Algorithms and Quantum Generative Adversarial Networks for Supersymmetry in High-Energy Physics” (internal paper)
 - The CMS Collaboration, “Experimental characterization of the BTL Front-end Board based on TOFHIR1” (internal note)
 
 ## Skills
 
-- Cloudflare developer platform: Workers, Workers AI, AI Gateway, Pages and Pages Functions, D1, KV, R2, Durable Objects, Queues, Cron Triggers, Radar API, Wrangler, Terraform (Cloudflare provider, PoC)
-- AI & LLMs: agentic systems, multi-agent orchestration, human-in-the-loop workflows, Model Context Protocol (MCP, FastMCP), Retrieval Augmented Generation, evaluation harnesses and guardrails, LangChain, Azure OpenAI, Llama 2, Weaviate, Claude Code, Codex, Cursor, speech-to-text, translation, text-to-speech
-- Machine learning & statistics: PyTorch, TensorFlow, Keras, scikit-learn, time-series forecasting (LSTM, CNN, Temporal Fusion Transformer), boosted decision trees, genetic programming, causal inference, Bayesian analysis, quadratic programming, risk control
-- Data & platforms: Databricks (Apps, Unity Catalog, Vector Search, MLflow, Lakeflow, Genie), Azure, SQL, Power BI (reports, semantic models), Tableau, Looker, MySQL, Oracle, Pandas, NumPy, Matplotlib, Seaborn, data pipelines, MLOps
+- AI & agents: agentic systems, multi-agent orchestration, human-in-the-loop workflows, Model Context Protocol (MCP, FastMCP), Retrieval-Augmented Generation, evaluation harnesses, evaluations in CI, guardrails, LangChain, Azure OpenAI, Weaviate, Claude Code, Codex, Cursor, speech-to-text, translation, text-to-speech
+- Machine learning & statistics: PyTorch, TensorFlow, Keras, scikit-learn, time-series forecasting (LSTM, CNN, Temporal Fusion Transformer), boosted decision trees, genetic programming, causal inference, Bayesian analysis, hypothesis testing, quadratic programming, risk control
+- Data & platforms: Databricks (Apps, Unity Catalog, Vector Search, MLflow, Lakeflow, Genie), Spark, Azure, SQL, Postgres and pgvector, MySQL, Oracle, Power BI (reports, semantic models), Tableau, Looker, Docker, CI/CD with GitHub Actions, MLOps
+- Cloudflare developer platform: Workers, Workers AI, AI Gateway, Pages and Pages Functions, D1, KV, R2, Durable Objects, Queues, Cron Triggers, Tunnel and Access, Radar API, Wrangler, Terraform (Cloudflare provider, PoC)
 - Programming: Python, SQL, C++, TypeScript / JavaScript, React, Node.js, Bash, R, MATLAB
-- Delivery & communication: client scoping and onsite delivery, pre-sales demos and pitches, CI/CD with GitHub Actions, technical writing, conference speaking, mentoring
 - Languages: Portuguese (native), English (fluent), Spanish (professional working proficiency)
 
-## Conferences
+## Talks and events
 
-- 2024/09/13 - Speaker: “Predicting Spain power price with Deep Learning”, 11th Annual Electricity Price Forecasting And Modelling Forum
-- 2022/06/29 - Speaker on behalf of the CMS collaboration: “Searches for top squarks in compressed scenarios with the CMS experiment”, The XXIX International Conference on Supersymmetry and Unification of Fundamental Interactions, Ioannina, Greece
-- 2020/06/26 - Speaker: “High-performance timing detector for the HL-LHC Upgrade of the CMS experiment at CERN”, 6th IDPASC /LIP PhD student Workshop, remote
-- 2020/03/09 - Seminar: “Presentation to the CAT”, Lisbon, Portugal
-- 2020/02/15 - Speaker: “CMS: Searching for stop”, Braga, Portugal
+- 2024/09/13 - Speaker: “Predicting Spain power price with Deep Learning”, 11th Annual Electricity Price Forecasting and Modelling Forum
+- 2022/06/29 - Speaker on behalf of the CMS Collaboration: “Searches for top squarks in compressed scenarios with the CMS experiment”, The XXIX International Conference on Supersymmetry and Unification of Fundamental Interactions, Ioannina, Greece
+- 2020/06/26 - Speaker: “High-performance timing detector for the HL-LHC Upgrade of the CMS experiment at CERN”, 6th IDPASC/LIP PhD student Workshop, remote
 - 2019/09/25 - Invited speaker: “Distributed Computing at the CMS Experiment: From the point of view of a physicist”, IBERGRID 2019, Santiago de Compostela, Spain
-- 2019/07/01 - Speaker: “Search for the SUperSYmmetric partner of the top quark at the LHC with a multivariate approach”, 5th IDPASC /LIP PhD student Workshop, Braga, Portugal
-- 2019/04/06 - Invited mentor: “IST Masterclasses”, Lisbon, Portugal
+- 2019/07/01 - Speaker: “Search for the SUperSYmmetric partner of the top quark at the LHC with a multivariate approach”, 5th IDPASC/LIP PhD student Workshop, Braga, Portugal
 - 2019/02/11 - Invited speaker: “Particles - from the Universe to the lab”, Lisbon, Portugal
-- 2017/10/26 - Organizer of [LISBON.AI](https://web.archive.org/web/20221006040617/http://lisbon.ai/), a conference dedicated to Artificial Intelligence for 150 engineers
-- 2015/07/23 - Organizer of [Summer JADE Meeting](https://youtu.be/GkxUpzfNlMA), a 4-day international congress for 300+ Entrepreneurs
+- Organiser of [LISBON.AI](https://web.archive.org/web/20221006040617/http://lisbon.ai/) (2017, a conference on artificial intelligence for 150 engineers) and the [Summer JADE Meeting](https://youtu.be/GkxUpzfNlMA) (2015, a 4-day international congress for 300+ entrepreneurs)
