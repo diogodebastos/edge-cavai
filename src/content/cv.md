@@ -7,7 +7,7 @@ Lisbon, Portugal | [diogodebastos.com](https://diogodebastos.com) | [diogodebast
 ## Summary
 AI/ML engineer with a Ph.D. in Physics (research in the CMS experiment at CERN) and hands-on machine learning since 2018 across research and industry. At EY-Parthenon I am tech lead at platform level and line manager of 3-5 engineers: I built the firm's Model Context Protocol (MCP) server from prototype to a supported service with 50 users, and I deploy production agents with evaluation harnesses and guardrails. At EDP I cut short-term price forecast error from 15% to 5% with deep-learning models and designed trading frameworks that improved gross margin by 30% in live trading. In my own time I build open-source agent tools on Cloudflare's developer platform.
 
-## Experience
+## Work experience
 ### [EY-Parthenon](https://www.ey.com/en_gl/services/strategy/parthenon)
 Lisbon, 2026/05 - present | Lead AI/ML Engineer and Manager, AI Hub (Europe West)
 
@@ -54,15 +54,14 @@ Coimbra, 2015/02 - 2016/02 | Chief Executive and Innovation Officer
 
 Coimbra, 2014/01 - 2015/01 | Communications Manager
 
-## [Projects](https://diogodebastos.com/builds)
-
-Built AI-native with Claude Code; most run on Cloudflare's developer platform.
+## [Open source](https://diogodebastos.com/builds)
 
 - [FisicAI](https://fisicai.diogobastos.workers.dev/): open-source agentic harness for high-energy physics that searches INSPIRE-HEP and arXiv, downloads published HEPData likelihoods and reruns pyhf inference; it reproduces the published CLs of an ATLAS search exactly.
 - [Lax](https://lax.diogodebastos.com/demo): open-source pixel companion for Claude Code on a phone: shows every session live, relays permission prompts and takes voice commands, reached through a Cloudflare Tunnel behind Cloudflare Access. It turns what it could not do into issues and builds them as pull requests that wait for a human merge.
 - [binding-doctor](https://github.com/diogodebastos/binding-doctor): TypeScript CLI and MCP server that reconciles Cloudflare bindings across code, Wrangler config and the live account (D1, KV, R2, Queues, Vectorize), with a three-way diff and an idempotent apply over the Cloudflare API.
 - [Edge Guard](https://edge-guard.diogodebastos.com/): the diogodebastos.com zone and an app Worker managed with Terraform (PoC): WAF custom rules, rate limiting, Bot Fight Mode, cache rules, zone TLS settings and Turnstile, with a Workers AI assistant that explains rules and drafts new ones as Terraform.
-- Also on Cloudflare: [Velvet Blum](https://velvet-blum.pages.dev/) (Workers API on D1, KV and R2; Durable Objects with WebSocket fan-out; end-to-end encrypted DMs), [LLM Circuits](https://llm-circuits.diogobastos.workers.dev/) (Workers AI playground with AI Gateway caching, rate limiting and per-call cost telemetry), [AI Bot Activity](https://cf-ai-bot-globe.pages.dev/) (Radar API, with a Pages Functions proxy that keeps the token server-side) and [this site](https://diogodebastos.com/) (Hono, TypeScript, CV chatbot).
+- [nanoAOD-tools](https://github.com/cms-nanoAOD/nanoAOD-tools/pull/302): fix to the CMS experiment's NanoAOD tool.
+- Other: [Velvet Blum](https://velvet-blum.pages.dev/) (Workers API on D1, KV and R2; Durable Objects with WebSocket fan-out; end-to-end encrypted DMs), [LLM Circuits](https://llm-circuits.diogobastos.workers.dev/) (Workers AI playground with AI Gateway caching, rate limiting and per-call cost telemetry), [AI Bot Activity](https://cf-ai-bot-globe.pages.dev/) (Radar API, with a Pages Functions proxy that keeps the token server-side) and [this site](https://diogodebastos.com/) (Hono, TypeScript, CV chatbot).
 
 ## Education
 
