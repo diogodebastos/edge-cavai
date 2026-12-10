@@ -23,7 +23,7 @@ type DetailPageOptions = {
   contentHtml: string;
 };
 
-export type NavPage = "chat" | "cv" | "blog" | "vibe";
+export type NavPage = "chat" | "about" | "blog" | "builds";
 
 export function siteNav(current: NavPage, wrapAttrs = ""): string {
   const item = (key: NavPage, href: string, label: string, extraClass = "") => {
@@ -37,9 +37,9 @@ export function siteNav(current: NavPage, wrapAttrs = ""): string {
   const extra = wrapAttrs ? ` ${wrapAttrs}` : "";
   return `<div class="site-header-wrap"${extra}><header class="site-header"><nav class="nav-pills" aria-label="Primary">
     ${item("chat", "/", "Chat")}
-    ${item("cv", "/cv", "CV")}
+    ${item("about", "/about", "About")}
     ${item("blog", "/blog", "Blog")}
-    ${item("vibe", "/vibe-coding", "Projects")}
+    ${item("builds", "/builds", "Builds")}
     <button class="theme-toggle-button" id="theme-toggle" aria-label="Switch theme" type="button">Theme</button>
   </nav></header></div>`;
 }
@@ -64,7 +64,7 @@ export function layout(body: string, opts: LayoutOptions = {}): string {
     <title>${title}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="preload" href="/fonts/eb-garamond-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/css/site.css?v=17">
+    <link rel="stylesheet" href="/css/site.css?v=18">
     <script>${THEME_BOOT}</script>
 </head>
 <body>

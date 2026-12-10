@@ -54,7 +54,7 @@ Coimbra, 2015/02 - 2016/02 | Chief Executive and Innovation Officer
 
 Coimbra, 2014/01 - 2015/01 | Communications Manager
 
-## [Projects](https://diogodebastos.com/vibe-coding)
+## [Projects](https://diogodebastos.com/builds)
 
 Built AI-native with Claude Code; most run on Cloudflare's developer platform.
 

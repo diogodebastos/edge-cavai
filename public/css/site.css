@@ -25,9 +25,9 @@
 /* --c is the section colour as "r,g,b", so it can also be used part-strength.
    --on is the text colour that reads on top of it. A browser without :has()
    shows every section in Blueberry. */
-:root:has(.nav-pill.is-current[href="/cv"]){--c:214,28,84}
+:root:has(.nav-pill.is-current[href="/about"]){--c:214,28,84}
 :root:has(.nav-pill.is-current[href="/blog"]){--c:128,196,16;--on:#1d1d1f}
-:root:has(.nav-pill.is-current[href="/vibe-coding"]){--c:255,128,18;--on:#1d1d1f}
+:root:has(.nav-pill.is-current[href="/builds"]){--c:255,128,18;--on:#1d1d1f}
 .dark-theme{--bg:#1b1c1e;--fg:#f5f5f7;--ink:#f5f5f7;--dim:#a1a1a6;--rule:#38393d}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -52,9 +52,9 @@ button{font:inherit;color:inherit;cursor:pointer}
    current one. "Theme" is the fifth item with the fifth flavour, Grape:
    hollow by day, solid at night. */
 .nav-pill[href="/"]{--t:43,92,214}
-.nav-pill[href="/cv"]{--t:214,28,84}
+.nav-pill[href="/about"]{--t:214,28,84}
 .nav-pill[href="/blog"]{--t:128,196,16}
-.nav-pill[href="/vibe-coding"]{--t:255,128,18}
+.nav-pill[href="/builds"]{--t:255,128,18}
 .theme-toggle-button{--t:111,63,176}
 .nav-pills{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem 1.8rem;width:100%}
 .nav-pill,.theme-toggle-button{display:inline-flex;align-items:center;gap:.5rem;padding:.3rem 0;background:none;border:0;color:var(--dim);font-size:.95rem;font-weight:500;text-decoration:none}
@@ -109,6 +109,23 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* ── Card lists (blog, projects) ── */
 .grid-page{padding-bottom:5rem}
+/* About: one column of prose, no sidebar. */
+.about-page{max-width:calc(54rem + 2*var(--pad));margin:0 auto;padding:0 var(--pad) 1.25rem}
+.about-page .detail-main{max-width:none;font-size:1.08rem;line-height:1.55}
+/* Desktop: the page fills the window like the chat page does. The text grows
+   with the window's height and the links sit at the bottom edge. */
+@media (min-width:701px){
+  body:has(.about-page){display:flex;flex-direction:column}
+  /* In a flex column the bar's bottom margin no longer merges with the
+     header's top margin, so drop it here to keep the title where Blog and
+     Builds have it. */
+  body:has(.about-page)>.site-header-wrap{width:100%;flex:none;margin-bottom:0}
+  .about-page{flex:1;display:flex;flex-direction:column;width:100%}
+  .about-page .detail-main{flex:1;display:flex;flex-direction:column;font-size:clamp(1.08rem,2.6vh - 3px,1.55rem)}
+  .about-page .detail-main p.about-links{margin-top:auto;font-size:.95rem}
+}
+.about-page .detail-main p{margin:0 0 .75em}
+.about-links{margin-top:1.75rem;padding-top:1rem;border-top:1px solid var(--rule);font-family:var(--sans);font-size:.95rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
 .grid-page-header{margin:2.5rem 0 3.5rem;text-align:center}
 .grid-page-header h1{margin:0 0 .3em;font:400 clamp(2.6rem,6vw,4.4rem)/1.1 var(--serif);letter-spacing:-.03em}
 .grid-page-header p{max-width:40rem;margin:0 auto;color:var(--dim)}

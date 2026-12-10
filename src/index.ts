@@ -4,6 +4,7 @@ import { chatHandler } from "./routes/chat";
 import { cvHandler } from "./routes/cv";
 import { blogListHandler, blogDetailHandler } from "./routes/blog";
 import { vibeHandler } from "./routes/vibe";
+import { aboutHandler } from "./routes/about";
 
 const app = new Hono<Env>();
 
@@ -27,7 +28,10 @@ app.post("/api/chat", chatHandler);
 app.get("/cv", cvHandler);
 app.get("/blog", blogListHandler);
 app.get("/blog/:slug", blogDetailHandler);
-app.get("/vibe-coding", vibeHandler);
+app.get("/about", aboutHandler);
+app.get("/builds", vibeHandler);
+// The Builds page used to live here; old links keep working.
+app.get("/vibe-coding", (c) => c.redirect("/builds", 301));
 
 // Everything else falls through to static assets (public/)
 app.get("*", (c) => c.env.ASSETS.fetch(c.req.raw));

@@ -6,7 +6,7 @@
     <title>db</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="preload" href="/fonts/eb-garamond-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/css/site.css?v=17">
+    <link rel="stylesheet" href="/css/site.css?v=18">
     <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark-theme')}catch(e){}</script>
 </head>
 <body>
@@ -14,9 +14,9 @@
   <header class="site-header">
     <nav class="nav-pills" aria-label="Primary">
       <a href="/" class="nav-pill is-current" aria-current="page">Chat</a>
-      <a href="/cv" class="nav-pill">CV</a>
+      <a href="/about" class="nav-pill">About</a>
       <a href="/blog" class="nav-pill">Blog</a>
-      <a href="/vibe-coding" class="nav-pill">Projects</a>
+      <a href="/builds" class="nav-pill">Builds</a>
       <button class="theme-toggle-button" id="theme-toggle" aria-label="Switch theme" type="button">Theme</button>
     </nav>
   </header>
@@ -24,11 +24,11 @@
     <div class="messages-box">
       <section class="chat-hero">
         <h1 class="hero-title">Hi, I'm Diogo.</h1>
-        <p class="hero-sub">Ask anything about my work, or paste a job description for a fit check.</p>
+        <p class="hero-sub">Ask me about physics, what I'm building, or how I work.</p>
         <div class="suggestion-chips" role="group" aria-label="Suggested prompts">
-          <button type="button" class="chip" data-prompt="What are Diogo's top strengths?">Top strengths?</button>
-          <button type="button" class="chip" data-prompt="Does Diogo match a senior AI engineering role? Why or why not?">Fit for a role?</button>
-          <button type="button" class="chip" data-prompt="What has Diogo built recently?">What's he built?</button>
+          <button type="button" class="chip" data-prompt="What are you building these days?">What are you building?</button>
+          <button type="button" class="chip" data-prompt="What did you do in physics?">The physics years?</button>
+          <button type="button" class="chip" data-prompt="What do you do at work?">What do you do at work?</button>
         </div>
       </section>
       <ul class="messages-list"></ul>
@@ -36,7 +36,7 @@
   </div>
   <form class="message-form">
     <div class="input-group">
-      <input type="text" class="message-input" placeholder="Ask about Diogo or paste a job description…" aria-label="Message">
+      <input type="text" class="message-input" placeholder="Ask me anything…" aria-label="Message">
       <button type="submit" class="btn-send" aria-label="Send">
         <span class="btn-send-label">Send</span>
         <svg class="btn-send-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>

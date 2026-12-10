@@ -7,14 +7,15 @@ import { CV_PDF_PATH, CV_PDF_FILENAME } from "../lib/cv-pdf";
 export function cvHandler(c: Context<Env>) {
 
   const body = detailPageShell({
-    navPage: "cv",
+    navPage: "about",
     tocId: "cv-toc",
     contentId: "cv-content",
     contentHtml: cvHtml,
     // Static asset built by src/lib/generate-cv-pdf.mjs on predeploy. The
     // download attribute pins the saved filename, which the print dialog
     // could never guarantee.
-    sidebarActions: `<a class="detail-action-btn" href="${CV_PDF_PATH}" download="${CV_PDF_FILENAME}">Download CV</a>`,
+    sidebarActions: `<a class="detail-action-btn" href="/about">&larr; About</a>
+      <a class="detail-action-btn" href="${CV_PDF_PATH}" download="${CV_PDF_FILENAME}">Download CV</a>`,
   });
 
   return c.html(
