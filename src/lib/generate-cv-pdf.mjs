@@ -238,10 +238,13 @@ function markContactLine(html) {
 }
 
 /* A hyphenated word ("financial-model") stays on one line: when it breaks at
-   the hyphen, text extractors rejoin it without the hyphen. */
+   the hyphen, text extractors rejoin it without the hyphen. A non-breaking
+   hyphen (U+2011) in the source is printed as a plain one first: the text
+   font has no glyph for it, so it would be drawn from whatever fallback font
+   the build machine has, and the plain hyphen is what parsers match. */
 function keepHyphenatedWords(html) {
   return html.replace(/>([^<]+)</g, (m, text) =>
-    ">" + text.replace(/[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+/gu, '<span class="nw">$&</span>') + "<");
+    ">" + text.replace(/\u2011/g, "-").replace(/[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+/gu, '<span class="nw">$&</span>') + "<");
 }
 
 const cvHtml = keepHyphenatedWords(markContactLine(markRoleLines(
