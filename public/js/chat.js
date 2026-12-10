@@ -125,3 +125,9 @@ document.querySelectorAll('.chip').forEach(function (chip) {
     messageInput.focus();
   });
 });
+
+// When the keyboard opens the page gets shorter. Keep the latest message in
+// view instead of leaving it cut off behind the input.
+window.addEventListener('resize', function () {
+  if (messagesList.children.length) messagesBox.scrollTop = messagesBox.scrollHeight;
+});
