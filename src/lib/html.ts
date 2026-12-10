@@ -63,7 +63,8 @@ export function layout(body: string, opts: LayoutOptions = {}): string {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${title}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="stylesheet" href="/css/site.css?v=12">
+    <link rel="preload" href="/fonts/eb-garamond-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/site.css?v=17">
     <script>${THEME_BOOT}</script>
 </head>
 <body>

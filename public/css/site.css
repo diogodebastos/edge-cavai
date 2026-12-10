@@ -1,13 +1,23 @@
 /* The whole site's styles, one file.
-   Rules of the house: system fonts only, a white page, ink type, hairlines.
+   Rules of the house: a white page, ink type, hairlines. One shipped font,
+   for headlines only; everything else is set in fonts the device has.
    Each section has one colour, in tab order: Chat Blueberry, CV Strawberry,
    Blog Lime, Projects Tangerine. It marks the current tab, underlines links,
    fills the featured card and is the plate behind whatever you are on.
-   No blur, no gradients, no web fonts, no entry animations. */
+   No blur, no gradients, no entry animations. */
+
+/* EB Garamond, regular, Latin only: 24 KB, so headlines are the same on
+   every device. Text shows at once in the fallback serif and swaps when the
+   file lands; each page preloads it. It draws small for its size, so it is
+   scaled up 7%. Licence: public/fonts/OFL.txt. */
+@font-face{font-family:'EB Garamond';font-weight:400;font-style:normal;font-display:swap;size-adjust:107%;src:url(/fonts/eb-garamond-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}
 :root{
   --c:43,92,214;--on:#fff;
   --bg:#fff;--fg:#1d1d1f;--ink:#1d1d1f;--dim:#6e6e73;--rule:#e2e2e5;
-  --serif:'Apple Garamond','ITC Garamond Narrow','Adobe Garamond Pro',Garamond,'EB Garamond','Hoefler Text',Baskerville,'Times New Roman',serif;
+  --serif:'EB Garamond',Garamond,'Adobe Garamond Pro','Hoefler Text',Georgia,'Times New Roman',serif;
+  /* Body text is each system's own reading serif: Charter on Apple, Sitka or
+     Cambria on Windows, Noto Serif on Android. */
+  --body:Charter,'Bitstream Charter','Iowan Old Style','Sitka Text',Cambria,'Noto Serif',Georgia,serif;
   --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;
   --mono:ui-monospace,Menlo,Consolas,monospace;
   --page:76rem;--pad:1.5rem;
@@ -23,7 +33,9 @@
 html{-webkit-text-size-adjust:100%}
 /* dvh is the height with the phone's toolbars showing. With vh alone the page
    is taller than the screen there, and the chat page scrolls into blank space. */
-body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--fg);font:1rem/1.55 var(--sans)}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--fg);font:1rem/1.55 var(--body)}
+/* Controls and small labels stay sans. */
+.nav-pill,.theme-toggle-button,.chip,.btn-send,.card-number,.card-footer,.detail-sidebar,.footer,#cv-content h3+p,.cv-subsection>p{font-family:var(--sans)}
 img{max-width:100%;height:auto}
 a{color:inherit;text-decoration-color:rgb(var(--c));text-decoration-thickness:2px;text-underline-offset:3px}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -60,7 +72,11 @@ button{font:inherit;color:inherit;cursor:pointer}
    the eye puts the centre. It is removed on the first message. */
 .chat-hero{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:14vh;text-align:center}
 .messages-list{flex:none}
-.hero-title{margin:0;font:400 clamp(3.4rem,11vw,7.5rem)/.92 var(--serif);letter-spacing:-.045em}
+/* Headline spacing rule: every headline has line-height 1.1, so a g or p on
+   one line cannot reach a d or l on the next, and a bottom margin in em, so
+   the gap to the text below grows with the headline. Checked with
+   src/lib/headline-ink-check.js, which assumes the worst letters. */
+.hero-title{margin:0 0 .12em;font:400 clamp(3.4rem,11vw,7.5rem)/1.1 var(--serif);letter-spacing:-.045em}
 .hero-sub{max-width:36rem;margin:1.2rem auto 1.6rem;color:var(--dim);font-size:1.1rem}
 .suggestion-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}
 .chip{padding:.5rem .9rem;background:none;border:2px solid var(--fg);color:var(--fg);font-weight:600}
@@ -94,14 +110,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ── Card lists (blog, projects) ── */
 .grid-page{padding-bottom:5rem}
 .grid-page-header{margin:2.5rem 0 3.5rem;text-align:center}
-.grid-page-header h1{margin:0 0 .8rem;font:400 clamp(2.6rem,6vw,4.4rem)/.95 var(--serif);letter-spacing:-.03em}
+.grid-page-header h1{margin:0 0 .3em;font:400 clamp(2.6rem,6vw,4.4rem)/1.1 var(--serif);letter-spacing:-.03em}
 .grid-page-header p{max-width:40rem;margin:0 auto;color:var(--dim)}
 .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:1rem}
 .card{position:relative;display:flex;flex-direction:column;gap:.8rem;padding:1.3rem;background:var(--bg);border:1px solid var(--rule);color:var(--fg);text-decoration:none}
 .card:hover{border-color:var(--ink);box-shadow:6px 6px 0 rgba(var(--c),.45);transform:translate(-2px,-2px)}
 .card-number{color:var(--dim);font-size:.8rem}
-.card h2{margin:.3rem 0 0;font:400 1.8rem/1.05 var(--serif);letter-spacing:-.025em}
-.featured h2{font-size:2.8rem}
+.card h2{margin:.3rem 0 0;font:400 1.8rem/1.1 var(--serif);letter-spacing:-.025em}
+.featured h2{margin-bottom:.15em;font-size:2.8rem}
 /* A blog card is one link. A project card's title link is stretched over the
    whole card, so its footer can hold a second link that stays on top. */
 .card h2 a{color:inherit;text-decoration:none}
@@ -111,7 +127,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card-footer a{position:relative;z-index:1;text-decoration:none}
 .card-footer a:hover{text-decoration:underline}
 .card-body{flex:1}
-.card-excerpt{margin:.5rem 0 0;color:var(--dim);font-size:.95rem}
+.card-excerpt{margin:.5rem 0 0;color:var(--dim);font-size:1rem}
 .card-footer{display:flex;justify-content:space-between;align-items:center;padding-top:.7rem;border-top:1px solid var(--rule);color:var(--dim);font-size:.82rem;font-weight:500}
 .card-footer-label{display:flex;gap:1rem;margin:0}
 .card-footer-arrow{font-size:1.3rem;line-height:1}
@@ -142,11 +158,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .toc-list .is-active a{border-left:2px solid rgb(var(--c));color:var(--fg);font-weight:700}
 .toc-level-h3{padding-left:1rem}
 .detail-meta-aside{color:var(--dim)}
-.detail-main{min-width:0;max-width:44rem;font-size:1.03rem;line-height:1.7}
+.detail-main{min-width:0;max-width:44rem;font-size:1.08rem;line-height:1.7}
 .detail-main>:first-child{margin-top:0}
 .detail-main h1,.detail-main h2,.detail-main h3{scroll-margin-top:calc(var(--nav-h,4.5rem) + 1rem)}
-.detail-main h1{margin:0 0 1rem;font:400 clamp(2.8rem,7vw,4.6rem)/.95 var(--serif);letter-spacing:-.04em}
-.detail-main h2{margin:2.5rem 0 .6rem;padding-top:1rem;border-top:1px solid var(--rule);font:400 2.1rem/1.05 var(--serif);letter-spacing:-.03em}
+.detail-main h1{margin:0 0 .3em;font:400 clamp(2.8rem,7vw,4.6rem)/1.1 var(--serif);letter-spacing:-.04em}
+.detail-main h2{margin:2.5rem 0 .6rem;padding-top:1rem;border-top:1px solid var(--rule);font:400 2.1rem/1.1 var(--serif);letter-spacing:-.03em}
 .detail-main h3{margin:1.6rem 0 .1rem;font-size:1.15rem;font-weight:800}
 /* On the CV the line under each employer is its place, dates and role. */
 #cv-content h3+p,.cv-subsection>p{margin-top:0;color:var(--dim);font-size:.9rem}
@@ -194,7 +210,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   .card.featured{margin:0 6px 1.6rem 0;padding:1.2rem;border:1px solid rgb(var(--c))}
   .card.featured+.card{border-top:0}
   .card h2{margin:0;font-size:1.8rem}
-  .featured h2{font-size:2.3rem}
+  .featured h2{margin-bottom:.1em;font-size:2.3rem}
   .card-body{display:grid;gap:.4rem}
   .card-excerpt{margin:0}
   .card-footer{gap:.5rem;padding:0;border:0;font-weight:400;white-space:nowrap}
