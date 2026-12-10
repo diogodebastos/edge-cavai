@@ -6,18 +6,19 @@
  * honours, Safari and Firefox treat differently, and the user can override.
  * Serving a real file lets the anchor's download attribute pin the name.
  *
- * The PDF has its own look, kept apart from the website's: the stylesheets
- * and the Signika font in src/print are used only here and are never deployed.
- * Pagination comes from the @media print block in src/print/css/cv.css.
+ * The PDF's look lives in src/print/css/cv-print.css and follows the website:
+ * EB Garamond headlines (the file the site ships) and Source Serif 4 for text
+ * (src/print/fonts). Nothing in src/print is deployed. Pagination rules are in
+ * that stylesheet too.
  *
  * With no flags it builds the public CV. --in/--out/--title render any other
  * markdown (a tailored CV, a cover letter) through the same pipeline:
  *   node src/lib/generate-cv-pdf.mjs --in letter.md --out letter.pdf --title "…"
  *
- * --font "<css font stack>" forces one static font on every element. The site's
- * system and variable fonts (SF, Signika) come out of Chrome as Type3 glyph
- * drawings; a static font such as Arial embeds as ordinary TrueType, which
- * gives résumé parsers a cleaner text layer.
+ * --font "<css font stack>" forces one font on every element, for a document
+ * that should not carry the site's typefaces (a tailored CV in Arial). Use a
+ * static font: system and variable fonts come out of Chrome as Type3 glyph
+ * drawings, which gives résumé parsers a worse text layer.
  */
 import fs from "fs";
 import path from "path";
@@ -61,25 +62,18 @@ function findChrome() {
   });
 }
 
-/* The print stylesheet hides the nav, sidebar and TOC, so the PDF only needs
-   the content well inside .detail-layout. Everything else is styling context,
-   loaded from src/print. */
+/* The PDF only needs the content; its styling is loaded from src/print. */
 function buildPage(cvHtml) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>${TITLE}</title>
-<link rel="stylesheet" href="/fonts/signika.css">
-<link rel="stylesheet" href="/css/shared.css">
-<link rel="stylesheet" href="/css/detail-layout.css">
-<link rel="stylesheet" href="/css/cv.css">
+<link rel="stylesheet" href="/css/cv-print.css">
 ${args.font ? `<style>* { font-family: ${args.font} !important; }</style>` : ""}
 </head>
 <body>
-<div class="detail-layout">
-  <div class="detail-main" id="cv-content">${cvHtml}</div>
-</div>
+<div id="cv-content">${cvHtml}</div>
 <script src="/js/cv-sections.js"></script>
 <script>wrapCvSubsections('cv-content');</script>
 </body>
@@ -218,7 +212,41 @@ function unlinkFreeHosts(html) {
   return html.replace(/<a [^>]*href="https?:\/\/[^"]*\.(?:pages|workers)\.dev[^"]*"[^>]*>([\s\S]*?)<\/a>/g, "$1");
 }
 
-const cvHtml = unlinkFreeHosts(marked.parse(stripEmoji(fs.readFileSync(CV_MD, "utf8")), { async: false }));
+/* "Lisbon, 2026/05 - present | Manager" becomes a role line: the title on the
+   left, place and dates on the right. The words are unchanged. */
+function markRoleLines(html) {
+  return html.replace(
+    /<p>([^<|]+?, \d{4}\/\d{2} - (?:\d{4}\/\d{2}|present)) \| ([^<]+)<\/p>/g,
+    '<p class="role"><span class="role-title">$2</span> <span class="role-meta">$1</span></p>',
+  );
+}
+
+/* The paragraph under the name is the contact line. A following paragraph
+   that is only a link joins it. Items are kept whole and split over two even
+   lines, so no line ends on a stray separator. */
+function markContactLine(html) {
+  return html.replace(
+    /(<\/h1>\s*)<p>([^\n]*? \| [^\n]*?)<\/p>(\s*<p>(<a [^>]*>[^<]*<\/a>)<\/p>)?/,
+    (_, lead, line, _extra, link) => {
+      const items = line.split(" | ");
+      if (link) items.push(link);
+      const half = Math.ceil(items.length / 2);
+      const row = (list) => list.map((item) => `<span class="nw">${item}</span>`).join('<span class="sep">|</span>');
+      return `${lead}<p class="contact">${row(items.slice(0, half))}<br>${row(items.slice(half))}</p>`;
+    },
+  );
+}
+
+/* A hyphenated word ("financial-model") stays on one line: when it breaks at
+   the hyphen, text extractors rejoin it without the hyphen. */
+function keepHyphenatedWords(html) {
+  return html.replace(/>([^<]+)</g, (m, text) =>
+    ">" + text.replace(/[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+/gu, '<span class="nw">$&</span>') + "<");
+}
+
+const cvHtml = keepHyphenatedWords(markContactLine(markRoleLines(
+  unlinkFreeHosts(marked.parse(stripEmoji(fs.readFileSync(CV_MD, "utf8")), { async: false })),
+)));
 const { server, port } = await serve(buildPage(cvHtml));
 try {
   await runChrome(chrome, `http://127.0.0.1:${port}/cv`, OUT_FILE);
