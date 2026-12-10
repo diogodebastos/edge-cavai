@@ -2,13 +2,14 @@
   <!-- The D is traced from EB Garamond, the site's headline font, so it is
        the same shape on every device. -->
   <!-- A serif D on paper, underlined by the five colours of the top bar in
-       order: Chat, CV, Blog, Projects, Theme. The colours run to the bottom
-       and side edges, so a round crop shows no white under them. -->
+       order: Chat, CV, Blog, Projects, Theme. Five boxes of the same width that run to
+       the bottom. The band is as wide as a round crop is at its top edge, so
+       a circle cuts no width off the outer two and shows no white under them. -->
   <rect width="64" height="64" fill="#fff"/>
   <path fill="#1d1d1f" d="M31.8 43.4Q31.3 43.4 29.5 43.3Q27.7 43.2 25.3 43.1Q22.9 43.0 20.8 43.0Q19.8 43.0 19.0 43.1Q18.3 43.1 17.5 43.2Q16.7 43.3 15.3 43.3Q14.6 43.3 14.1 43.1Q13.7 42.9 13.7 42.6Q13.7 42.2 14.1 42.0Q14.6 41.9 15.5 41.7Q17.5 41.4 18.2 40.5Q19.0 39.7 19.0 37.8L19.0 13.9Q19.0 12.0 18.2 11.2Q17.5 10.4 15.5 10.0Q14.6 9.9 14.1 9.7Q13.7 9.5 13.7 9.1Q13.7 8.7 14.1 8.6Q14.6 8.4 15.3 8.4Q16.6 8.4 17.5 8.4Q18.3 8.4 19.1 8.5Q19.9 8.5 21.1 8.5Q22.0 8.5 23.3 8.4Q24.6 8.4 26.0 8.3Q27.4 8.2 28.5 8.1Q29.7 8.1 30.2 8.1Q35.6 8.1 39.4 9.4Q43.2 10.7 45.6 13.0Q48.0 15.3 49.1 18.3Q50.3 21.4 50.3 24.9Q50.3 28.7 48.9 32.0Q47.4 35.4 44.9 37.9Q42.3 40.5 39.0 41.9Q35.7 43.4 31.8 43.4ZM31.2 41.5Q35.3 41.5 38.5 39.5Q41.7 37.5 43.5 33.9Q45.2 30.4 45.2 25.8Q45.2 22.0 44.0 19.0Q42.7 16.0 40.6 13.9Q38.5 11.9 35.8 10.8Q33.2 9.7 30.5 9.7Q28.2 9.7 26.6 9.8Q25.0 10.0 24.1 10.7Q23.3 11.4 23.3 12.9L23.3 36.6Q23.3 38.7 24.4 39.8Q25.6 40.8 27.4 41.2Q29.2 41.5 31.2 41.5Z"/>
-  <rect x="0" y="50" width="14" height="14" fill="#2b5cd6"/>
-  <rect x="14" y="50" width="12" height="14" fill="#d61c54"/>
-  <rect x="26" y="50" width="12" height="14" fill="#80c410"/>
-  <rect x="38" y="50" width="12" height="14" fill="#ff8012"/>
-  <rect x="50" y="50" width="14" height="14" fill="#6f3fb0"/>
+  <rect x="5.5" y="50" width="10.6" height="14" fill="#2b5cd6"/>
+  <rect x="16.1" y="50" width="10.6" height="14" fill="#d61c54"/>
+  <rect x="26.7" y="50" width="10.6" height="14" fill="#80c410"/>
+  <rect x="37.3" y="50" width="10.6" height="14" fill="#ff8012"/>
+  <rect x="47.9" y="50" width="10.6" height="14" fill="#6f3fb0"/>
 </svg>
