@@ -92,4 +92,4 @@ Built AI-native with Claude Code; most run on Cloudflare's developer platform.
 - 2019/09/25 - Invited speaker: “Distributed Computing at the CMS Experiment: From the point of view of a physicist”, IBERGRID 2019, Santiago de Compostela, Spain
 - 2019/07/01 - Speaker: “Search for the SUperSYmmetric partner of the top quark at the LHC with a multivariate approach”, 5th IDPASC/LIP PhD student Workshop, Braga, Portugal
 - 2019/02/11 - Invited speaker: “Particles - from the Universe to the lab”, Lisbon, Portugal
-- Organiser of [LISBON.AI](https://web.archive.org/web/20221006040617/http://lisbon.ai/) (2017, a conference on artificial intelligence for 150 engineers) and the [Summer JADE Meeting](https://youtu.be/GkxUpzfNlMA) (2015, a 4-day international congress for 300+ entrepreneurs)
+- Organiser of [LISBON.AI](https://lisbonai.diogodebastos.com) (2017, a conference on artificial intelligence for 150 engineers) and the [Summer JADE Meeting](https://youtu.be/GkxUpzfNlMA) (2015, a 4-day international congress for 300+ entrepreneurs)
