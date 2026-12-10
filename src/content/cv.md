@@ -69,6 +69,7 @@ Lisbon, 2018/01 - 2023/07 | Ph.D. Researcher, CMS Experiment (LIP Lisbon)
 AI-native builds, shipped with Claude Code on Cloudflare's developer platform.
 
 - [Edge Guard](https://edge-guard.diogodebastos.com/): the diogodebastos.com zone and an app Worker managed with Terraform (PoC): WAF custom rules, rate limiting, Bot Fight Mode, cache rules, zone TLS settings and Turnstile, with a Workers AI assistant that explains rules and drafts new ones as Terraform.
+- [Lax](https://lax.diogodebastos.com/demo): open-source pixel companion for Claude Code on an old phone: shows every session live, relays permission prompts and takes voice commands, reached through a Cloudflare Tunnel behind Cloudflare Access. It turns what it could not do into issues and builds them as pull requests for me to merge.
 - [binding-doctor](https://github.com/diogodebastos/binding-doctor): open-source CLI and MCP server that reconciles Cloudflare bindings across code, Wrangler config, and the live account (D1, KV, R2, Queues, Vectorize), with an idempotent diff / plan / apply loop over the Cloudflare API.
 - [AI Bot Activity](https://cf-ai-bot-globe.pages.dev/): 3D globe of AI-crawler traffic by country from the Cloudflare Radar API, with a Pages Functions proxy that keeps the API token server-side and caches responses.
 - [Velvet Blum](https://velvet-blum.pages.dev/): a social network with no algorithm and no ads. Workers API on D1, KV, and R2; Durable Objects (SQLite) with WebSocket fan-out; cron triggers; end-to-end encrypted DMs (X25519, Argon2id, libsodium).

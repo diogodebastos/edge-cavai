@@ -18,7 +18,7 @@
 :root{--ink:#1d1d1f;--dim:#55565a;--rule:#c9c9cc;--accent:#d61c54;--head:'EB Garamond',Georgia,serif;--text:'Source Serif 4',Georgia,serif}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:#fff}
-body{color:var(--ink);font:9.1pt/1.37 var(--text);-webkit-print-color-adjust:exact;print-color-adjust:exact;orphans:2;widows:2}
+body{color:var(--ink);font:9pt/1.36 var(--text);-webkit-print-color-adjust:exact;print-color-adjust:exact;orphans:2;widows:2}
 .nw{white-space:nowrap}
 
 /* Links stay clickable but read as text: ink, with a hairline underline so
