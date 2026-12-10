@@ -1,10 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- A tab from the top bar: a serif D on paper, underlined by the four
-       section colours in tab order. -->
+  <!-- A serif D on paper, underlined by the five colours of the top bar in
+       order: Chat, CV, Blog, Projects, Theme. -->
   <rect width="64" height="64" fill="#fff"/>
   <text x="32" y="43" text-anchor="middle" font-family="'Apple Garamond',Garamond,'Hoefler Text',Baskerville,Georgia,'Times New Roman',serif" font-size="50" fill="#1d1d1f">D</text>
-  <rect x="4" y="50" width="14" height="9" fill="#2b5cd6"/>
-  <rect x="18" y="50" width="14" height="9" fill="#d61c54"/>
-  <rect x="32" y="50" width="14" height="9" fill="#80c410"/>
-  <rect x="46" y="50" width="14" height="9" fill="#ff8012"/>
+  <rect x="2" y="50" width="12" height="9" fill="#2b5cd6"/>
+  <rect x="14" y="50" width="12" height="9" fill="#d61c54"/>
+  <rect x="26" y="50" width="12" height="9" fill="#80c410"/>
+  <rect x="38" y="50" width="12" height="9" fill="#ff8012"/>
+  <rect x="50" y="50" width="12" height="9" fill="#6f3fb0"/>
 </svg>

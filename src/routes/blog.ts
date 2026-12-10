@@ -61,7 +61,7 @@ ${siteNav("blog")}
   return c.html(
     layout(body, {
       title: "db-blog",
-      js: ["/js/theme.js"],
+      js: ["/js/theme.js?v=2"],
       inlineScript: `if (typeof initTheme === 'function') initTheme('theme-toggle');`,
     }),
   );
@@ -92,7 +92,7 @@ export function blogDetailHandler(c: Context<Env>) {
   return c.html(
     layout(body, {
       title: "db-blog",
-      js: ["/js/toc.js", "/js/theme.js"],
+      js: ["/js/toc.js", "/js/theme.js?v=2"],
       inlineScript: `
         if (typeof buildToc === 'function') buildToc('blog-content', 'blog-toc');
         if (typeof initTheme === 'function') initTheme('theme-toggle');

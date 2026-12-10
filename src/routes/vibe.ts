@@ -76,7 +76,7 @@ ${siteNav("vibe")}
   return c.html(
     layout(body, {
       title: "db-vibes",
-      js: ["/js/theme.js"],
+      js: ["/js/theme.js?v=2"],
       inlineScript: `if (typeof initTheme === 'function') initTheme('theme-toggle');`,
     }),
   );

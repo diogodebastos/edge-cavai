@@ -20,7 +20,7 @@ export function cvHandler(c: Context<Env>) {
   return c.html(
     layout(body, {
       title: "db-cv",
-      js: ["/js/cv-sections.js", "/js/toc.js", "/js/theme.js"],
+      js: ["/js/cv-sections.js", "/js/toc.js", "/js/theme.js?v=2"],
       inlineScript: `
         // Group each role into a .cv-subsection block. Shared with the PDF
         // pre-render so the page and the PDF stay structurally identical.

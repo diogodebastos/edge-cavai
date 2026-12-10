@@ -33,21 +33,33 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ── Top bar: identical on every page ── */
 .site-header-wrap,.chat-container,.grid-page,.detail-layout{max-width:var(--page);margin:0 auto;padding-inline:var(--pad)}
 .site-header-wrap{position:sticky;top:0;z-index:10;background:var(--bg);margin-bottom:1rem}
+.site-header-wrap,.chat-container>.site-header{border-bottom:1px solid var(--rule)}
 .chat-container>.site-header{margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad)}
 .site-header{padding-block:1rem}
-.nav-pills{display:flex;align-items:center;flex-wrap:wrap;gap:1.6rem;width:100%}
-.nav-pill{padding:.3rem 0;border-bottom:2px solid transparent;color:var(--dim);font-size:.95rem;font-weight:500;text-decoration:none}
-.nav-pill:hover{color:var(--fg)}
-.nav-pill.is-current{border-bottom-color:rgb(var(--c));color:var(--fg)}
-.theme-toggle-button{display:inline-flex;align-items:center;justify-content:center;width:2.4rem;height:2.4rem;margin-left:auto;padding:0;background:none;border:0;color:var(--dim)}
-.theme-toggle-button:hover{color:var(--fg)}
-.theme-icon{display:block;width:18px;height:18px}
+/* Each tab carries a square of its own colour, hollow until it is the
+   current one. "Theme" is the fifth item with the fifth flavour, Grape:
+   hollow by day, solid at night. */
+.nav-pill[href="/"]{--t:43,92,214}
+.nav-pill[href="/cv"]{--t:214,28,84}
+.nav-pill[href="/blog"]{--t:128,196,16}
+.nav-pill[href="/vibe-coding"]{--t:255,128,18}
+.theme-toggle-button{--t:111,63,176}
+.nav-pills{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem 1.8rem;width:100%}
+.nav-pill,.theme-toggle-button{display:inline-flex;align-items:center;gap:.5rem;padding:.3rem 0;background:none;border:0;color:var(--dim);font-size:.95rem;font-weight:500;text-decoration:none}
+.nav-pill::before,.theme-toggle-button::before{content:"";flex:none;width:.72rem;height:.72rem;border:2px solid rgb(var(--t))}
+.nav-pill:hover,.theme-toggle-button:hover{color:var(--fg)}
+.nav-pill:hover::before,.theme-toggle-button:hover::before{background:rgba(var(--t),.35)}
+.nav-pill.is-current{color:var(--fg);font-weight:650}
+.nav-pill.is-current::before,.dark-theme .theme-toggle-button::before{background:rgb(var(--t))}
 
 /* ── Chat (home) ── */
 .chat-container{display:flex;flex-direction:column;height:100vh;height:100dvh}
 .chat-main{flex:1;min-height:0;display:flex}
-.messages-box{flex:1;min-width:0;overflow-y:auto;padding-block:5vh 1.5rem}
-.chat-hero{text-align:center;margin-bottom:2.5rem}
+.messages-box{flex:1;min-width:0;display:flex;flex-direction:column;overflow-y:auto;padding-block:5vh 1.5rem}
+/* The greeting fills the empty page and sits a little above its middle, where
+   the eye puts the centre. It is removed on the first message. */
+.chat-hero{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:14vh;text-align:center}
+.messages-list{flex:none}
 .hero-title{margin:0;font:400 clamp(3.4rem,11vw,7.5rem)/.92 var(--serif);letter-spacing:-.045em}
 .hero-sub{max-width:36rem;margin:1.2rem auto 1.6rem;color:var(--dim);font-size:1.1rem}
 .suggestion-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}
@@ -146,7 +158,7 @@ button{font:inherit;color:inherit;cursor:pointer}
    the input, and the credit line gives its room to the conversation. */
 @media(max-height:520px){
   .messages-box{padding-block:.5rem .8rem}
-  .chat-hero{margin-bottom:0}
+  .chat-hero{flex:none;padding-bottom:0}
   .hero-title{font-size:2.6rem}
   .hero-sub{display:none}
   .suggestion-chips{margin-top:1rem;gap:.4rem}
@@ -164,7 +176,8 @@ button{font:inherit;color:inherit;cursor:pointer}
    hairlines, no boxes. */
 @media(max-width:700px){
   :root{--pad:1rem}
-  .nav-pills{gap:1.3rem}
+  .nav-pills{gap:.5rem .8rem}
+  .nav-pill,.theme-toggle-button{gap:.3rem;font-size:.9rem}
   .card-grid{display:block;border-bottom:1px solid var(--rule)}
   .card{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:.3rem 1.5rem;padding:1.4rem 0;border:0;border-top:1px solid var(--rule)}
   .blog-card{grid-template-columns:1fr}
