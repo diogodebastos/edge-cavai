@@ -77,10 +77,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.thinking-text::after{animation:none}}
 /* The right padding leaves room for the plate. */
 .message-form{margin-block:0 7px;padding-right:7px}
-.input-group{display:flex;align-items:center;background:var(--bg);border:2px solid var(--fg)}
-/* A plate of the section colour sits behind whatever you are on: the input
-   while you type in it, a card while you point at it. */
-.input-group:focus-within{box-shadow:6px 6px 0 rgba(var(--c),.45)}
+.input-group{display:flex;align-items:center;background:var(--bg);border:2px solid var(--fg);box-shadow:6px 6px 0 rgba(var(--c),.45)}
+/* A plate of the section colour sits behind the main thing on each page from
+   the start: the input here, the filled card on Blog and Projects. Other
+   cards get one while you point at them. */
 .message-input{flex:1;min-width:0;padding:1rem;background:none;border:0;outline:0;color:var(--fg);font:inherit;font-size:1.05rem}
 .message-input::placeholder{color:var(--dim)}
 .btn-send{display:inline-flex;align-items:center;align-self:stretch;gap:.4rem;padding:0 1.3rem;background:rgb(var(--c));border:0;border-left:2px solid var(--fg);color:var(--on);font-weight:800}
@@ -117,7 +117,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* On a wide screen the cards are paper and the newest one is filled with the
    section colour, so it carries its own text colours. */
 @media(min-width:701px){
-  .card.featured{--fg:var(--on);--dim:var(--on);--rule:var(--on);grid-column:span 2;background:rgb(var(--c));border-color:rgb(var(--c))}
+  .card.featured{--fg:var(--on);--dim:var(--on);--rule:var(--on);grid-column:span 2;background:rgb(var(--c));border-color:rgb(var(--c));box-shadow:6px 6px 0 rgba(var(--c),.45)}
+  /* Only one plate at a time: the filled card gives its up while another
+     card is pointed at or focused. */
+  .card-grid:has(.card:not(.featured):hover) .featured,.card-grid:has(.card:not(.featured):focus-within) .featured{box-shadow:none}
   .featured .blog-card-excerpt,.featured .card-host,.featured .card-number{opacity:.8}
   .featured .card-footer{border-top-color:rgba(127,127,127,.5)}
   .card h3 a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -127,7 +130,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .detail-layout{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:3rem;padding-bottom:5rem}
 /* --nav-h is the measured height of the sticky bar, set by toc.js. */
 .detail-sidebar{position:sticky;top:calc(var(--nav-h,4.5rem) + 1.5rem);align-self:start;max-height:calc(100vh - var(--nav-h,4.5rem) - 3rem);overflow-y:auto;font-size:.88rem}
-.detail-action-btn{display:inline-block;padding:.6rem 1rem;border:1px solid var(--fg);font-weight:600;text-decoration:none}
+/* The margin keeps the plate inside the sidebar, which clips what overflows it. */
+.detail-action-btn{display:inline-block;padding:.6rem 1rem;border:1px solid var(--fg);font-weight:600;text-decoration:none;margin:0 6px 6px 0;box-shadow:6px 6px 0 rgba(var(--c),.45)}
 .detail-action-btn:hover{background:rgb(var(--c));color:var(--on)}
 .detail-toc h2{margin:1.5rem 0 .5rem;color:var(--dim);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
 .toc-list{margin:0;padding:0;list-style:none}
