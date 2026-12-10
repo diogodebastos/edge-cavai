@@ -61,7 +61,10 @@ const entries = files.map((file) => {
   const title = extractTitle(md);
   const excerpt = extractExcerpt(md);
   const minutes = readTime(md);
-  const html = marked.parse(md, { async: false });
+  // Images load only as the reader reaches them.
+  const html = marked
+    .parse(md, { async: false })
+    .replace(/<img /g, '<img loading="lazy" decoding="async" ');
   return { slug, title, excerpt, minutes, html };
 });
 

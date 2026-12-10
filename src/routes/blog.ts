@@ -53,7 +53,7 @@ ${siteNav("blog")}
       <h1>Blog</h1>
       <p class="subtitle">Thoughts, experiments, and project write-ups.</p>
     </header>
-    <div class="card-grid" data-stagger>
+    <div class="card-grid">
     ${cards}
     </div>
 </div>`;
@@ -61,7 +61,6 @@ ${siteNav("blog")}
   return c.html(
     layout(body, {
       title: "db-blog",
-      css: ["/css/shared.css", "/css/card-grid.css", "/css/blog.css"],
       js: ["/js/theme.js"],
       inlineScript: `if (typeof initTheme === 'function') initTheme('theme-toggle');`,
     }),
@@ -76,7 +75,6 @@ export function blogDetailHandler(c: Context<Env>) {
     return c.html(
       layout("<p>Blog post not found.</p>", {
         title: "db-blog",
-        css: ["/css/shared.css", "/css/detail-layout.css", "/css/blog.css"],
       }),
       404,
     );
@@ -94,12 +92,10 @@ export function blogDetailHandler(c: Context<Env>) {
   return c.html(
     layout(body, {
       title: "db-blog",
-      css: ["/css/shared.css", "/css/detail-layout.css", "/css/blog.css"],
       js: ["/js/toc.js", "/js/theme.js"],
       inlineScript: `
         if (typeof buildToc === 'function') buildToc('blog-content', 'blog-toc');
         if (typeof initTheme === 'function') initTheme('theme-toggle');
-        if (typeof initScrollProgress === 'function') initScrollProgress('scroll-progress-bar');
       `,
     }),
   );

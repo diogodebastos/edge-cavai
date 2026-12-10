@@ -52,20 +52,3 @@ function initTheme(buttonId) {
   // Set initial state based on current html class
   updateButton();
 }
-
-/**
- * Initialize scroll progress bar.
- * @param {string} barId - ID of the progress bar element
- */
-function initScrollProgress(barId) {
-  var bar = document.getElementById(barId);
-  if (!bar) return;
-
-  window.addEventListener('scroll', function () {
-    var doc = document.documentElement;
-    var scrollTop = doc.scrollTop || document.body.scrollTop;
-    var scrollHeight = doc.scrollHeight - doc.clientHeight;
-    var progress = scrollHeight ? (scrollTop / scrollHeight) * 100 : 0;
-    bar.style.width = progress + '%';
-  });
-}

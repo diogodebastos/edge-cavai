@@ -10,9 +10,9 @@ Velvet Blum is the opposite of that. **You curate your network. Your network is 
 
 Live: [velvet-blum.pages.dev](https://velvet-blum.pages.dev/).
 
-![landing](/images/blog/bp6/landing.jpg)
+![landing](/images/blog/bp6/landing.webp)
 
-![feed](/images/blog/bp6/feed.jpg)
+![feed](/images/blog/bp6/feed.webp)
 
 ## The lens
 
@@ -22,7 +22,7 @@ Visit `/u/<handle>/lens` and you see *that user's feed* — the posts they would
 
 It turns curation into a public good. Instead of an algorithm doing taste-matching for you, you borrow taste from a person you trust. One click and a stranger's curator becomes a contributor to yours.
 
-![lens](/images/blog/bp6/lens.jpg)
+![lens](/images/blog/bp6/lens.webp)
 
 ## Encrypted DMs
 
@@ -34,7 +34,7 @@ The other thing I wanted was DMs the server can't read.
 - Realtime fanout via a **Durable Object per conversation** with WebSocket subscribers.
 - A user may DM another iff the recipient follows the sender, and neither party blocks the other. No cold inbox, no spam vector.
 
-![encrypted DMs](/images/blog/bp6/dm.jpg)
+![encrypted DMs](/images/blog/bp6/dm.webp)
 
 If the D1 database leaks tomorrow, the messages stay opaque. The keys to read them never left the clients.
 
@@ -57,7 +57,7 @@ The whole auth surface is small enough to read in one sitting: [`apps/api/src/ro
 
 **What this doesn't give you.** Sealed-box DMs use static keys, so there's no forward secrecy: if a device is fully compromised, past ciphertexts on that device become readable. There's no 2FA or active-session list yet, no "log out everywhere" button, and no re-auth prompt for sensitive actions. The crypto is standard libsodium primitives in roughly 150 lines (`apps/web/src/lib/crypto.ts`) — easy to audit, but not formally audited. Forward secrecy via ephemeral session keys, device management, and a passphrase-strength meter are the obvious next steps.
 
-![mobile](/images/blog/bp6/mobile.jpg)
+![mobile](/images/blog/bp6/mobile.webp)
 
 ## Stack
 

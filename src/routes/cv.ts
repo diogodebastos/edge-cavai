@@ -20,7 +20,6 @@ export function cvHandler(c: Context<Env>) {
   return c.html(
     layout(body, {
       title: "db-cv",
-      css: ["/css/shared.css", "/css/detail-layout.css", "/css/cv.css"],
       js: ["/js/cv-sections.js", "/js/toc.js", "/js/theme.js"],
       inlineScript: `
         // Group each role into a .cv-subsection block. Shared with the PDF
@@ -33,7 +32,6 @@ export function cvHandler(c: Context<Env>) {
         // Init TOC and theme for cv-content
         if (typeof buildToc === 'function') buildToc('cv-content', 'cv-toc');
         if (typeof initTheme === 'function') initTheme('theme-toggle');
-        if (typeof initScrollProgress === 'function') initScrollProgress('scroll-progress-bar');
       `,
     }),
   );

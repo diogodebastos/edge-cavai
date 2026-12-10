@@ -28,14 +28,10 @@ const projects: VibeProject[] = [
 ];
 
 function renderCard(p: VibeProject, num: number): string {
-  const featuredClass = p.featured ? " featured" : "";
-
   if (p.placeholder) {
     return `<div class="card vibe-card">
       <h3><i>${p.title}</i></h3>
-      <div class="preview-frame placeholder">
-        <span class="placeholder-emoji">✦</span>
-      </div>
+      <div class="card-host placeholder">✦</div>
       <div class="card-footer">
         <span class="card-footer-label">Stay tuned</span>
         <span class="card-footer-arrow" aria-hidden="true" style="opacity:0.3">&#x203A;</span>
@@ -43,19 +39,19 @@ function renderCard(p: VibeProject, num: number): string {
     </div>`;
   }
 
-  return `<div class="card vibe-card${featuredClass}">
+  /* The title link is stretched over the whole card (site.css), so a click
+     anywhere opens the project; "Read the story" stays its own link. */
+  return `<div class="card vibe-card${p.featured ? " featured" : ""}">
       <h3>
         <a href="${p.url}" target="_blank" rel="noopener">${p.title}</a>
         <span class="card-number">#${num}</span>
       </h3>
-      <div class="preview-frame">
-        <iframe data-src="${p.url}" loading="lazy" title="${p.title}"></iframe>
-      </div>
+      <div class="card-host">${new URL(p.url).hostname}</div>
       <div class="card-footer">
         ${p.blogSlug
           ? `<a href="/blog/${p.blogSlug}" class="card-footer-label" aria-label="Read the story behind ${p.title}">Read the story</a>`
-          : `<span class="card-footer-label">Live preview</span>`}
-        <a href="${p.url}" target="_blank" rel="noopener" class="card-footer-arrow" aria-label="Visit ${p.title}">&#x203A;</a>
+          : `<span class="card-footer-label">Live site</span>`}
+        <span class="card-footer-arrow" aria-hidden="true">&#x203A;</span>
       </div>
     </div>`;
 }
@@ -69,10 +65,10 @@ ${siteNav("vibe")}
 <div class="grid-page">
   <section class="grid-page-header">
     <h1>Builds &amp; experiments</h1>
-    <p>Small things made fast — playgrounds, RomHacks, oddball UIs. Click a tile to open the live version.</p>
+    <p>Small things made fast.</p>
   </section>
 
-  <div class="card-grid" data-stagger>
+  <div class="card-grid">
     ${cards}
   </div>
 </div>`;
@@ -80,50 +76,8 @@ ${siteNav("vibe")}
   return c.html(
     layout(body, {
       title: "db-vibes",
-      css: ["/css/shared.css", "/css/card-grid.css", "/css/vibe.css"],
       js: ["/js/theme.js"],
-      inlineScript: `
-        if (typeof initTheme === 'function') initTheme('theme-toggle');
-
-        (function(){
-          document.querySelectorAll('.preview-frame').forEach(function(frame){
-            if (frame.classList.contains('placeholder')) return;
-            var shimmer = document.createElement('div');
-            shimmer.className = 'loading-shimmer';
-            frame.appendChild(shimmer);
-          });
-
-          var queue = [];
-          var inflight = 0;
-          var MAX_PARALLEL = 2;
-
-          function pump(){
-            while (inflight < MAX_PARALLEL && queue.length){
-              var f = queue.shift();
-              inflight++;
-              f.addEventListener('load', function(){
-                inflight--;
-                this.classList.add('is-loaded');
-                var sh = this.parentNode && this.parentNode.querySelector('.loading-shimmer');
-                if (sh) sh.classList.add('is-hidden');
-                pump();
-              }, { once: true });
-              f.src = f.getAttribute('data-src');
-              f.removeAttribute('data-src');
-            }
-          }
-
-          var io = new IntersectionObserver(function(entries){
-            entries.forEach(function(e){
-              if (!e.isIntersecting) return;
-              var f = e.target;
-              if (f.hasAttribute('data-src')) { queue.push(f); pump(); }
-              io.unobserve(f);
-            });
-          }, { rootMargin: '100px 0px' });
-          document.querySelectorAll('iframe[data-src]').forEach(function(f){ io.observe(f); });
-        })();
-      `,
+      inlineScript: `if (typeof initTheme === 'function') initTheme('theme-toggle');`,
     }),
   );
 }

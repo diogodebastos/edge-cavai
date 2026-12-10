@@ -6,8 +6,9 @@
  * honours, Safari and Firefox treat differently, and the user can override.
  * Serving a real file lets the anchor's download attribute pin the name.
  *
- * Pagination comes from the very same @media print block in public/css/cv.css
- * that Ctrl-P uses, so the two stay in agreement.
+ * The PDF has its own look, kept apart from the website's: the stylesheets
+ * and the Signika font in src/print are used only here and are never deployed.
+ * Pagination comes from the @media print block in src/print/css/cv.css.
  *
  * With no flags it builds the public CV. --in/--out/--title render any other
  * markdown (a tailored CV, a cover letter) through the same pipeline:
@@ -37,6 +38,8 @@ const { values: args } = parseArgs({
 
 const ROOT = process.cwd();
 const PUBLIC_DIR = path.join(ROOT, "public");
+/* Print-only stylesheets and font. Looked up before ./public. */
+const PRINT_DIR = path.join(ROOT, "src", "print");
 const CV_MD = args.in ? path.resolve(args.in) : path.join(ROOT, "src", "content", "cv.md");
 /* Keep in sync with src/lib/cv-pdf.ts */
 const OUT_FILE = args.out ? path.resolve(args.out) : path.join(PUBLIC_DIR, "diogo-de-bastos-cv.pdf");
@@ -59,8 +62,8 @@ function findChrome() {
 }
 
 /* The print stylesheet hides the nav, sidebar and TOC, so the PDF only needs
-   the content well inside .detail-layout. Everything else is styling context:
-   load the same stylesheets the live page loads, in the same order. */
+   the content well inside .detail-layout. Everything else is styling context,
+   loaded from src/print. */
 function buildPage(cvHtml) {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -103,9 +106,12 @@ function serve(pageHtml) {
       res.end(pageHtml);
       return;
     }
-    // Serve ./public, refusing anything that escapes it.
-    const filePath = path.join(PUBLIC_DIR, path.normalize(url.pathname));
-    if (!filePath.startsWith(PUBLIC_DIR) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+    // Serve src/print, then ./public, refusing anything that escapes them.
+    const filePath = [PRINT_DIR, PUBLIC_DIR]
+      .map((dir) => ({ dir, file: path.join(dir, path.normalize(url.pathname)) }))
+      .find(({ dir, file }) => file.startsWith(dir) && fs.existsSync(file) && !fs.statSync(file).isDirectory())
+      ?.file;
+    if (!filePath) {
       res.writeHead(404).end("not found");
       return;
     }

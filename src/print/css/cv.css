@@ -1,6 +1,7 @@
 /* ══════════════════════════════════════════
-   CV — styles specific to /cv
-   (shared detail-layout in its own file)
+   CV PDF only. Used by src/lib/generate-cv-pdf.mjs together with
+   shared.css and detail-layout.css; the website itself is styled by
+   public/css/site.css and never loads these files.
    ══════════════════════════════════════════ */
 
 /* ── CV content max-width override (A4 paper) ── */

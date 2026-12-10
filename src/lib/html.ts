@@ -1,8 +1,6 @@
 type LayoutOptions = {
   title?: string;
-  css?: string[];
   js?: string[];
-  bodyClass?: string;
   inlineScript?: string;
 };
 
@@ -25,11 +23,6 @@ type DetailPageOptions = {
   contentHtml: string;
 };
 
-const GA_ID = "G-L58TRTVXWP";
-
-/** Must match --brand-purple in shared.css (inline fallback shown before CSS loads) */
-const BRAND_PURPLE = "#4a1fb8";
-
 export type NavPage = "chat" | "cv" | "blog" | "vibe";
 
 export function siteNav(current: NavPage, wrapAttrs = ""): string {
@@ -51,56 +44,32 @@ export function siteNav(current: NavPage, wrapAttrs = ""): string {
   </nav></header></div>`;
 }
 
+/* Runs before first paint so a stored dark theme never flashes light. */
+const THEME_BOOT = `try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark-theme')}catch(e){}`;
+
 export function layout(body: string, opts: LayoutOptions = {}): string {
   const title = opts.title ?? "db";
-  const cssLinks = (opts.css ?? [])
-    .map((href) => `<link rel="stylesheet" href="${href}">`)
-    .join("\n    ");
-  const jsScripts = [`<script src="/js/prefetch.js"></script>`, ...(opts.js ?? [])
-    .map((src) => `<script src="${src}"></script>`)]
+  const jsScripts = (opts.js ?? [])
+    .map((src) => `<script src="${src}"></script>`)
     .join("\n    ");
   const inlineScript = opts.inlineScript
     ? `<script>${opts.inlineScript}</script>`
     : "";
-  const htmlClass = opts.bodyClass ? ` ${opts.bodyClass}` : "";
 
   return `<!DOCTYPE html>
-<html lang="en" style="background:${BRAND_PURPLE}" class="${htmlClass.trim()}">
+<html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${title}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="preload" as="font" href="/fonts/signika-variable.woff2" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/fonts/signika.css">
-    ${cssLinks}
-    <script>(function(){try{var d=document.documentElement,t=localStorage.getItem('theme');if(t==='dark'){d.classList.add('dark-theme');}else if(t==='light'){d.classList.remove('dark-theme');}d.style.removeProperty('background');}catch(e){}self.addEventListener('pagereveal',function(e){if(e.viewTransition){d.classList.add('vt-nav');e.viewTransition.finished.then(function(){d.classList.remove('vt-nav');});}});})();</script>
+    <link rel="stylesheet" href="/css/site.css">
+    <script>${THEME_BOOT}</script>
 </head>
 <body>
     ${body}
     ${jsScripts}
     ${inlineScript}
-    <script>
-      (function(){
-        function loadGA(){
-          if (window.__ga_loaded) return; window.__ga_loaded = true;
-          var s = document.createElement('script');
-          s.async = true;
-          s.src = 'https://www.googletagmanager.com/gtag/js?id=${GA_ID}';
-          document.head.appendChild(s);
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          window.gtag = gtag;
-          gtag('js', new Date());
-          gtag('config', '${GA_ID}');
-        }
-        if ('requestIdleCallback' in window) {
-          requestIdleCallback(loadGA, { timeout: 4000 });
-        } else {
-          setTimeout(loadGA, 2500);
-        }
-      })();
-    </script>
 </body>
 </html>`;
 }
@@ -112,9 +81,6 @@ export function detailPageShell(opts: DetailPageOptions): string {
     : "";
 
   return `
-<div id="scroll-progress-container">
-    <div id="scroll-progress-bar"></div>
-</div>
 ${siteNav(opts.navPage, opts.navAttrs)}
 <div class="detail-layout">
     <aside class="detail-sidebar"${sidebarExtra}>

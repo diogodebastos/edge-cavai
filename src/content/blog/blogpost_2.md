@@ -21,7 +21,7 @@ improving twitter
 ## LinkedIn Quick Saga
 account banned, linkedin is strong against automation/bots but this just makes linkeding a good testing ground, benchmark, web interaction turing test maybe?
 
-![LinkedIn Runnig](/images/blog/bp2/lin_run.png)
+![LinkedIn Runnig](/images/blog/bp2/lin_run.webp)
 
 ![LinkedIn Restricted](/images/blog/bp2/lin_baned.png)
 
