@@ -63,7 +63,7 @@ export function layout(body: string, opts: LayoutOptions = {}): string {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${title}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="stylesheet" href="/css/site.css?v=9">
+    <link rel="stylesheet" href="/css/site.css?v=12">
     <script>${THEME_BOOT}</script>
 </head>
 <body>

@@ -100,29 +100,32 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card{position:relative;display:flex;flex-direction:column;gap:.8rem;padding:1.3rem;background:var(--bg);border:1px solid var(--rule);color:var(--fg);text-decoration:none}
 .card:hover{border-color:var(--ink);box-shadow:6px 6px 0 rgba(var(--c),.45);transform:translate(-2px,-2px)}
 .card-number{color:var(--dim);font-size:.8rem}
-.card h2,.card h3{margin:.3rem 0 0;font:400 1.8rem/1.05 var(--serif);letter-spacing:-.025em}
-.featured h2,.featured h3{font-size:2.8rem}
-.card h3{display:flex;justify-content:space-between;gap:1rem;margin:0}
-.card h3 a{color:inherit;text-decoration:none}
-/* The project title's link covers the whole card; footer links stay on top. */
-.card h3 a::after{content:"";position:absolute;inset:0}
-.card-footer a{position:relative;z-index:1}
-.blog-card-body{flex:1}
-.blog-card-excerpt{margin:.5rem 0 0;color:var(--dim);font-size:.95rem}
-.card-host{flex:1;overflow:hidden;color:var(--dim);font-size:.82rem;text-overflow:ellipsis;white-space:nowrap}
+.card h2{margin:.3rem 0 0;font:400 1.8rem/1.05 var(--serif);letter-spacing:-.025em}
+.featured h2{font-size:2.8rem}
+/* A blog card is one link. A project card's title link is stretched over the
+   whole card, so its footer can hold a second link that stays on top. */
+.card h2 a{color:inherit;text-decoration:none}
+.card h2 a::after{content:"";position:absolute;inset:0}
+/* Nothing in a card is underlined at rest, link or not; a link shows its
+   underline when pointed at. */
+.card-footer a{position:relative;z-index:1;text-decoration:none}
+.card-footer a:hover{text-decoration:underline}
+.card-body{flex:1}
+.card-excerpt{margin:.5rem 0 0;color:var(--dim);font-size:.95rem}
 .card-footer{display:flex;justify-content:space-between;align-items:center;padding-top:.7rem;border-top:1px solid var(--rule);color:var(--dim);font-size:.82rem;font-weight:500}
-.card-footer-label{margin:0}
+.card-footer-label{display:flex;gap:1rem;margin:0}
 .card-footer-arrow{font-size:1.3rem;line-height:1}
-/* On a wide screen the cards are paper and the newest one is filled with the
-   section colour, so it carries its own text colours. */
+/* The first card is filled with the section colour at every width, so it
+   carries its own text colours. */
+.card.featured{--fg:var(--on);--dim:var(--on);--rule:var(--on);background:rgb(var(--c));border-color:rgb(var(--c));box-shadow:6px 6px 0 rgba(var(--c),.45)}
+.featured .card-excerpt,.featured .card-number{opacity:.8}
+/* On a wide screen the other cards are paper. */
 @media(min-width:701px){
-  .card.featured{--fg:var(--on);--dim:var(--on);--rule:var(--on);grid-column:span 2;background:rgb(var(--c));border-color:rgb(var(--c));box-shadow:6px 6px 0 rgba(var(--c),.45)}
+  .card.featured{grid-column:span 2}
   /* Only one plate at a time: the filled card gives its up while another
      card is pointed at or focused. */
   .card-grid:has(.card:not(.featured):hover) .featured,.card-grid:has(.card:not(.featured):focus-within) .featured{box-shadow:none}
-  .featured .blog-card-excerpt,.featured .card-host,.featured .card-number{opacity:.8}
   .featured .card-footer{border-top-color:rgba(127,127,127,.5)}
-  .card h3 a:hover{text-decoration:underline;text-underline-offset:4px}
 }
 
 /* ── Detail pages (cv, blog post) ── */
@@ -130,8 +133,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* --nav-h is the measured height of the sticky bar, set by toc.js. */
 .detail-sidebar{position:sticky;top:calc(var(--nav-h,4.5rem) + 1.5rem);align-self:start;max-height:calc(100vh - var(--nav-h,4.5rem) - 3rem);overflow-y:auto;font-size:.88rem}
 /* The margin keeps the plate inside the sidebar, which clips what overflows it. */
-.detail-action-btn{display:inline-block;padding:.6rem 1rem;border:1px solid var(--fg);font-weight:600;text-decoration:none;margin:0 6px 6px 0;box-shadow:6px 6px 0 rgba(var(--c),.45)}
-.detail-action-btn:hover{background:rgb(var(--c));color:var(--on)}
+.detail-action-btn{display:inline-block;padding:.6rem 1rem;background:rgb(var(--c));border:1px solid var(--fg);color:var(--on);font-weight:600;text-decoration:none;margin:0 6px 6px 0;box-shadow:6px 6px 0 rgba(var(--c),.45)}
+.detail-action-btn:hover{background:var(--fg);color:var(--bg)}
 .detail-toc h2{margin:1.5rem 0 .5rem;color:var(--dim);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
 .toc-list{margin:0;padding:0;list-style:none}
 .toc-list a{display:block;padding:.25rem .6rem;border-left:1px solid var(--rule);color:var(--dim);text-decoration:none}
@@ -146,7 +149,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .detail-main h2{margin:2.5rem 0 .6rem;padding-top:1rem;border-top:1px solid var(--rule);font:400 2.1rem/1.05 var(--serif);letter-spacing:-.03em}
 .detail-main h3{margin:1.6rem 0 .1rem;font-size:1.15rem;font-weight:800}
 /* On the CV the line under each employer is its place, dates and role. */
-#cv-content h3+p{margin-top:0;color:var(--dim);font-size:.9rem}
+#cv-content h3+p,.cv-subsection>p{margin-top:0;color:var(--dim);font-size:.9rem}
+/* A second role at the same employer starts after the first one's bullets. */
+.cv-subsection>ul+p{margin-top:1.2rem}
 .detail-main li{margin-bottom:.35rem}
 .detail-main code{padding:.1em .3em;background:var(--rule);font:.88em var(--mono)}
 .detail-main pre{overflow-x:auto;padding:1rem;background:#1d1d1f;border:1px solid #38393d;color:#f5f5f7}
@@ -176,20 +181,22 @@ button{font:inherit;color:inherit;cursor:pointer}
   .detail-toc,.detail-meta-aside{display:none}
 }
 /* On a phone the card lists become a typeset index: titles between
-   hairlines, no boxes. */
+   hairlines, no boxes, under the one filled card. */
 @media(max-width:700px){
   :root{--pad:1rem}
   .nav-pills{gap:.5rem .8rem}
   .nav-pill,.theme-toggle-button{gap:.3rem;font-size:.9rem}
   .card-grid{display:block;border-bottom:1px solid var(--rule)}
-  .card{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:.3rem 1.5rem;padding:1.4rem 0;border:0;border-top:1px solid var(--rule)}
-  .blog-card{grid-template-columns:1fr}
-  .card:hover{box-shadow:none;transform:none}
-  .card h2,.card h3{margin:0;font-size:1.8rem}
-  .featured h2,.featured h3{font-size:2.3rem}
-  .card h3{grid-column:1/-1;align-items:baseline}
-  .blog-card-body{display:grid;gap:.4rem}
-  .blog-card-excerpt{margin:0}
+  .card{gap:.4rem;padding:1.4rem 0;border:0;border-top:1px solid var(--rule)}
+  .card:not(.featured):hover{box-shadow:none}
+  .card:hover{transform:none}
+  /* The margins leave room for the plate and set the block off from the list. */
+  .card.featured{margin:0 6px 1.6rem 0;padding:1.2rem;border:1px solid rgb(var(--c))}
+  .card.featured+.card{border-top:0}
+  .card h2{margin:0;font-size:1.8rem}
+  .featured h2{font-size:2.3rem}
+  .card-body{display:grid;gap:.4rem}
+  .card-excerpt{margin:0}
   .card-footer{gap:.5rem;padding:0;border:0;font-weight:400;white-space:nowrap}
   .card-footer-arrow{font-size:1.1rem}
 }

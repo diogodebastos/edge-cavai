@@ -31,10 +31,10 @@ export function blogListHandler(c: Context<Env>) {
             const num = Number((p.slug.match(/\d+$/) || [0])[0]);
             const featured = i === 0 ? ' featured' : '';
             return `<a href="/blog/${p.slug}" class="card blog-card${featured}">
-      <div class="blog-card-body">
+      <div class="card-body">
         <span class="card-number">#${num}</span>
         <h2>${escapeHtml(p.title)}</h2>
-        ${p.excerpt ? `<p class="blog-card-excerpt">${escapeHtml(p.excerpt)}</p>` : ""}
+        ${p.excerpt ? `<p class="card-excerpt">${escapeHtml(p.excerpt)}</p>` : ""}
       </div>
       <div class="card-footer">
         <p class="card-footer-label"><span>${p.minutes} min read</span></p>
