@@ -1,6 +1,6 @@
 /**
  * Measure the sticky nav height and expose it as a CSS variable.
- * Called once on load; sidebar sticky `top` and IO rootMargin use it.
+ * Called once on load; sidebar sticky `top` and the scroll-spy use it.
  */
 function setStickyNavOffset() {
   var wrap = document.querySelector('.site-header-wrap');
@@ -72,29 +72,36 @@ function buildToc(contentId, tocId) {
     }
   });
 
-  // Scroll-spy via IntersectionObserver
-  if (!('IntersectionObserver' in window)) return;
-
-  var lookup = {};
-  items.forEach(function (it) { lookup[it.heading.id] = it.item; });
-  var visible = new Set();
+  // Scroll-spy: the current section is the last heading that has scrolled
+  // past the reading line, so it stays highlighted through a long section.
+  var active = null;
+  var ticking = false;
 
   function refresh() {
-    var firstVisible = null;
-    items.forEach(function (it) {
-      if (visible.has(it.heading.id) && !firstVisible) firstVisible = it;
-    });
-    items.forEach(function (it) { it.item.classList.remove('is-active'); });
-    if (firstVisible) firstVisible.item.classList.add('is-active');
+    ticking = false;
+    var line = (navH || 80) + window.innerHeight * 0.25;
+    var current = null;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].heading.getBoundingClientRect().top <= line) current = items[i];
+      else break;
+    }
+    var doc = document.documentElement;
+    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2) {
+      current = items[items.length - 1];
+    }
+    if (current === active) return;
+    if (active) active.item.classList.remove('is-active');
+    if (current) current.item.classList.add('is-active');
+    active = current;
   }
 
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) visible.add(e.target.id);
-      else visible.delete(e.target.id);
-    });
-    refresh();
-  }, { rootMargin: '-' + (navH || 80) + 'px 0px -65% 0px', threshold: 0 });
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(refresh);
+  }
 
-  items.forEach(function (it) { io.observe(it.heading); });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  refresh();
 }
