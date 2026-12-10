@@ -7,7 +7,6 @@ type VibeProject = {
   url: string;
   blogSlug?: string;
   featured?: boolean;
-  placeholder?: boolean;
 };
 
 /* FisicAI always leads as the featured tile; newer projects go right after it. */
@@ -24,21 +23,9 @@ const projects: VibeProject[] = [
   { title: "Super Position Terrain", url: "https://super-position-grid.diogobastos.workers.dev/" },
   { title: "EuroSweeper",           url: "https://eurosweeper.diogobastos.workers.dev/" },
   { title: "Glow Pong",             url: "https://glow-pong.diogobastos.workers.dev/" },
-  { title: "coming soon\u2026",     url: "",                                                                     placeholder: true },
 ];
 
 function renderCard(p: VibeProject, num: number): string {
-  if (p.placeholder) {
-    return `<div class="card vibe-card">
-      <h3><i>${p.title}</i></h3>
-      <div class="card-host placeholder">✦</div>
-      <div class="card-footer">
-        <span class="card-footer-label">Stay tuned</span>
-        <span class="card-footer-arrow" aria-hidden="true" style="opacity:0.3">&#x203A;</span>
-      </div>
-    </div>`;
-  }
-
   /* The title link is stretched over the whole card (site.css), so a click
      anywhere opens the project; "Read the story" stays its own link. */
   return `<div class="card vibe-card${p.featured ? " featured" : ""}">
@@ -57,7 +44,7 @@ function renderCard(p: VibeProject, num: number): string {
 }
 
 export function vibeHandler(c: Context<Env>) {
-  const total = projects.filter((p) => !p.placeholder).length;
+  const total = projects.length;
   const cards = projects.map((p, i) => renderCard(p, total - i)).join("\n    ");
 
   const body = `

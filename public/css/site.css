@@ -110,7 +110,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .blog-card-body{flex:1}
 .blog-card-excerpt{margin:.5rem 0 0;color:var(--dim);font-size:.95rem}
 .card-host{flex:1;overflow:hidden;color:var(--dim);font-size:.82rem;text-overflow:ellipsis;white-space:nowrap}
-.card-host.placeholder{font-size:1.5rem}
 .card-footer{display:flex;justify-content:space-between;align-items:center;padding-top:.7rem;border-top:1px solid var(--rule);color:var(--dim);font-size:.82rem;font-weight:500}
 .card-footer-label{margin:0}
 .card-footer-arrow{font-size:1.3rem;line-height:1}
