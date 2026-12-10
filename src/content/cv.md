@@ -9,15 +9,15 @@ AI/ML engineer with a Ph.D. in Physics (research in the CMS experiment at CERN) 
 
 ## Experience
 ### [EY-Parthenon](https://www.ey.com/en_gl/services/strategy/parthenon)
-Lisbon, 2026/05 - present | Manager, Lead AI/ML Engineer, AI Hub (Europe West)
+Lisbon, 2026/05 - present | Lead AI/ML Engineer and Manager, AI Hub (Europe West)
 
 - Built the firm's MCP server in Python (FastMCP) and took it from prototype to a supported internal service with 50 users, mostly consultants: governed SQL data retrieval, document and knowledge search, financial-model automation and deliverable generation, with single sign-on and automated tests, on Databricks Apps. Used from Claude, Cursor, Codex and GitHub Copilot.
 - Designed and deployed production agents that automate research, document analysis and client deliverables, with tool use, retrieval, evaluation harnesses, and guardrails for reliability and cost control.
-- Building an AI platform: it records meetings and turns them into tasks that agents and people work on together, hosts the applications the team develops, respects internal and client data-access permissions, and orchestrates multiple agents.
-- Building an end-to-end agentic data application on Databricks (Lakehouse, Lakeflow, Genie, notebooks): a client uploads any data, data-quality agents check it and design the pipelines, then data-scientist and data-analyst agents run the analysis and write up the insights. The human picks the level of control: fully automatic, verify each step, or edit the notebook code.
+- Building an AI platform: it turns recorded meetings into tasks that agents and people work on together, hosts the team's applications, respects internal and client data-access permissions, and orchestrates multiple agents.
+- Building an end-to-end agentic data application on Databricks (Lakehouse, Lakeflow, Genie, notebooks): a client uploads any data, data-quality agents check it and design the pipelines, then data-scientist and data-analyst agents run the analysis and write up the insights. Human control at three levels: fully automatic, verify each step, or edit the notebook code.
 - Tech lead at platform level and line manager of 3-5 engineers: agentic systems, LLM integrations and data pipelines that other teams depend on, full-stack React and Node.js (TypeScript) client applications, technical direction, code and model review, interviewing, formal performance reviews and 1:1s.
 - Applied causal inference (difference-in-differences, synthetic control, uplift modelling) for clients where experimentation is impossible, and built Bayesian models and hypothesis tests that give estimates with credible intervals from sparse data.
-- Client-facing on engagements with a global automotive manufacturer and a multinational consumer-goods company, onsite included: scoped requirements, presented solutions to stakeholders, built pitch demos and proofs of concept, and helped other EY consultants prepare their pre-sales.
+- Client-facing for a global automotive manufacturer and a multinational consumer-goods company, onsite included: scoped requirements, presented solutions to stakeholders, built pitch demos and proofs of concept, and helped other EY consultants prepare their pre-sales.
 
 ### [EDP](https://www.edp.com)
 Lisbon, 2025/09 - 2026/05 | Market Modeling Senior Specialist, Global Energy Management Trading Modelling
@@ -48,9 +48,11 @@ Coimbra, 2016/10 - 2017/06 | Co-founder, Hardware & Business Development
 - Built sensor-to-cloud monitoring across 24 devices (2.1 GHz/433 MHz; Arduino, Raspberry Pi; SQLite, MATLAB) and designed low-power PCBs in Altium.
 
 ### [jeKnowledge](https://jeknowledge.pt/)
-Coimbra, 2014/01 - 2016/02 | Chief Executive and Innovation Officer, earlier Communications Manager
+Coimbra, 2015/02 - 2016/02 | Chief Executive and Innovation Officer
 
 - Grew the organisation from 10 to 30 members, rebranded it, launched a summer academy and ran hackathons.
+
+Coimbra, 2014/01 - 2015/01 | Communications Manager
 
 ## [Projects](https://diogodebastos.com/vibe-coding)
 
@@ -69,7 +71,7 @@ Built AI-native with Claude Code; most run on Cloudflare's developer platform.
 
 ## Publications
 
-- 2023/06/12 - The CMS Collaboration, “Search for top squarks in the four-body decay mode with single lepton final states in proton-proton collisions at the Large Hadron Collider”, [JHEP06(2023)060](https://doi.org/10.1007/JHEP06(2023)060)
+- 2023/06/12 - The CMS Collaboration, “Search for top squarks in the four-body decay mode with single lepton final states in proton-proton collisions at sqrt(s) = 13 TeV”, [JHEP06(2023)060](https://doi.org/10.1007/JHEP06(2023)060)
 - Bastos, D., “Using Variational Quantum Algorithms and Quantum Generative Adversarial Networks for Supersymmetry in High-Energy Physics” (internal paper)
 - The CMS Collaboration, “Experimental characterization of the BTL Front-end Board based on TOFHIR1” (internal note)
 
