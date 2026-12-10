@@ -204,9 +204,9 @@ function pinCreationDate(file, date) {
   fs.writeFileSync(file, Buffer.from(patched, "latin1"));
 }
 
-/* The web page keeps its emoji; the PDF is what résumé parsers read, and an
-   emoji inside "Summary 📜" can stop a heading being recognised as a section.
-   Drop each emoji together with the space in front of it. */
+/* The CV has no emoji today. This stays as a guard: the PDF is what résumé
+   parsers read, and an emoji inside a heading can stop it being recognised
+   as a section. Drops each emoji together with the space in front of it. */
 function stripEmoji(md) {
   return md.replace(/ ?(?:\p{Extended_Pictographic}\uFE0F?\u200D?)+/gu, "");
 }

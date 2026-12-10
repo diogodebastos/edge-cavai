@@ -1,13 +1,13 @@
-# Diogo de Bastos 👋
+# Diogo de Bastos
 
 Lisbon, Portugal | [diogodebastos.com](https://diogodebastos.com) | [diogodebastos18@gmail.com](mailto:diogodebastos18@gmail.com) | [linkedin.com/in/diogodebastos](https://www.linkedin.com/in/diogodebastos) | [github.com/diogodebastos](https://github.com/diogodebastos) | [Google Scholar](https://scholar.google.com/citations?user=6f2lV5YAAAAJ&hl=en)
 
-👉 [try talking with my CV](https://diogodebastos.com/)
+[try talking with my CV](https://diogodebastos.com/)
 
-## Summary 📜 
+## Summary
 Lead AI/ML Engineer and Manager in EY-Parthenon's AI Hub, with a Ph.D. in Physics from the CMS experiment at CERN and hands-on machine learning since 2018 across research and industry. I build the hub's AI platform, the firm's Model Context Protocol (MCP) server and production AI agents, and I work directly with clients, from pitch demos and scoping to onsite delivery. Before EY-Parthenon, I spent nearly four years at EDP shipping forecasting and trading-optimisation models into production and building LLM assistants for trading and risk teams. I pair rigorous statistics (causal inference, Bayesian modelling) with production engineering, and I build on Cloudflare's developer platform (Workers, Workers AI, Durable Objects, D1) in my own time.
 
-## Work experience 💻 
+## Work experience
 ### [EY-Parthenon](https://www.ey.com/en_gl/services/strategy/parthenon)
 Lisbon, 2026/05 - present | Manager, Lead AI/ML Engineer, AI Hub (Europe West)
 
@@ -52,7 +52,7 @@ Coimbra, 2015/02 - 2016/02 | Chief Executive and Innovation Officer
 
 Coimbra, 2014/01 - 2015/01 | Communications Manager
 
-## Research 🔬 
+## Research
 
 ### [CERN](https://home.cern/)
 Lisbon, 2018/01 - 2023/07 | Ph.D. Researcher, CMS Experiment (LIP Lisbon)
@@ -64,7 +64,7 @@ Lisbon, 2018/01 - 2023/07 | Ph.D. Researcher, CMS Experiment (LIP Lisbon)
 - Tested and calibrated ASICs for the CMS Timing Detector upgrade.
 - Mentored junior researchers and organised outreach events to promote STEM education.
 
-## [Projects](https://diogodebastos.com/vibe-coding) 🛠 
+## [Projects](https://diogodebastos.com/vibe-coding)
 
 AI-native builds, shipped with Claude Code on Cloudflare's developer platform.
 
@@ -76,18 +76,18 @@ AI-native builds, shipped with Claude Code on Cloudflare's developer platform.
 - [FisicAI](https://fisicai.diogobastos.workers.dev/): open-source agentic harness for high energy physics that searches INSPIRE-HEP and arXiv, downloads published HEPData likelihoods, and reruns pyhf inference to reproduce LHC results.
 - [edge-cavai](https://diogodebastos.com/): personal site with a CV chatbot and blog on Cloudflare Workers (Hono, TypeScript), deployed by GitHub Actions with a pre-rendered PDF CV.
 
-## Education 🎓 
+## Education
 
 - Ph.D. in Physics, Instituto Superior Técnico, Universidade de Lisboa. Thesis: “Search for top squarks in the four-body decay mode with single lepton final states in proton-proton collisions at the Large Hadron Collider” (Pass with Distinction)
 - M.Sc. in Physics Engineering, University of Coimbra. Thesis: “Automated monitoring and diagnosis of cold chains” (18/20)
 
-## Publications 📚
+## Publications
 
 - 2023/06/12 - The CMS Collaboration, “Search for top squarks in the four-body decay mode with single lepton final states in proton-proton collisions at the Large Hadron Collider” [JHEP06(2023)060](https://doi.org/10.1007/JHEP06(2023)060)
 - Bastos, D. “Using Variational Quantum Algorithms and Quantum Generative Adversarial Networks for Supersymmetry in High‑Energy Physics” (internal paper)
 - The CMS Collaboration, “Experimental characterization of the BTL Front-end Board based on TOFHIR1” (internal note)
 
-## Skills 💫 
+## Skills
 
 - Cloudflare developer platform: Workers, Workers AI, AI Gateway, Pages and Pages Functions, D1, KV, R2, Durable Objects, Queues, Cron Triggers, Radar API, Wrangler, Terraform (Cloudflare provider, PoC)
 - AI & LLMs: agentic systems, multi-agent orchestration, human-in-the-loop workflows, Model Context Protocol (MCP, FastMCP), Retrieval Augmented Generation, evaluation harnesses and guardrails, LangChain, Azure OpenAI, Llama 2, Weaviate, Claude Code, Codex, Cursor, speech-to-text, translation, text-to-speech
@@ -97,7 +97,7 @@ AI-native builds, shipped with Claude Code on Cloudflare's developer platform.
 - Delivery & communication: client scoping and onsite delivery, pre-sales demos and pitches, CI/CD with GitHub Actions, technical writing, conference speaking, mentoring
 - Languages: Portuguese (native), English (fluent), Spanish (professional working proficiency)
 
-## Conferences 🗣 
+## Conferences
 
 - 2024/09/13 - Speaker: “Predicting Spain power price with Deep Learning”, 11th Annual Electricity Price Forecasting And Modelling Forum
 - 2022/06/29 - Speaker on behalf of the CMS collaboration: “Searches for top squarks in compressed scenarios with the CMS experiment”, The XXIX International Conference on Supersymmetry and Unification of Fundamental Interactions, Ioannina, Greece
