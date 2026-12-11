@@ -137,7 +137,7 @@ ${siteNav("chat").replace(' is-current"', '"').replace(' aria-current="page"', "
 </div>`;
   return layout(body, {
     title: "db-404",
-    js: ["/js/theme.js?v=3", "/js/collision.js?v=15"],
+    js: ["/js/theme.js?v=3", "/js/collision.js?v=16"],
     inlineScript: `if (typeof initTheme === 'function') initTheme('theme-toggle');`,
   });
 }
