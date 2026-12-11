@@ -88,6 +88,8 @@ export function layout(body: string, opts: LayoutOptions = {}): string {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">${opts.head ? "\n    " + opts.head : ""}
     <link rel="preload" href="/fonts/eb-garamond-latin-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/site.css?v=37">
+<!-- Cloudflare Web Analytics: no cookies, no personal data -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ff9d85289fb44ed38c8a041a9c3e5051"}'></script>
 </head>
 <body>
     ${body}
