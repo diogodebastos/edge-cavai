@@ -1,4 +1,4 @@
-# [wip] Claude Takes Control of My LinkedIn
+# Claude Takes Control of My LinkedIn
 
 ## The control panel
 [Claude Control Panel](https://cf-cl-lin-2.diogobastos.workers.dev/)

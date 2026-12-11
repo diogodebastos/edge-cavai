@@ -10,7 +10,7 @@
    every device. Text shows at once in the fallback serif and swaps when the
    file lands; each page preloads it. It draws small for its size, so it is
    scaled up 7%. Licence: public/fonts/OFL.txt. */
-@font-face{font-family:'EB Garamond';font-weight:400;font-style:normal;font-display:swap;size-adjust:107%;src:url(/fonts/eb-garamond-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:'EB Garamond';font-weight:400;font-style:normal;font-display:optional;size-adjust:107%;src:url(/fonts/eb-garamond-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}
 :root{
   --c:43,92,214;--on:#fff;
   --bg:#fff;--fg:#1d1d1f;--ink:#1d1d1f;--dim:#6e6e73;--rule:#e2e2e5;
@@ -30,7 +30,10 @@
 :root:has(.nav-pill.is-current[href="/builds"]){--c:255,128,18;--on:#1d1d1f}
 .dark-theme{--bg:#1b1c1e;--fg:#f5f5f7;--ink:#f5f5f7;--dim:#a1a1a6;--rule:#38393d}
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+/* The browser paints its own blank page for a moment between two pages.
+   Tell it which colour that page is, so it is never the opposite of ours. */
+html{-webkit-text-size-adjust:100%;color-scheme:light;background:var(--bg);scrollbar-gutter:stable}
+html.dark-theme{color-scheme:dark}
 /* dvh is the height with the phone's toolbars showing. With vh alone the page
    is taller than the screen there, and the chat page scrolls into blank space. */
 body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--fg);font:1rem/1.55 var(--body)}
@@ -46,7 +49,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .site-header-wrap,.chat-container,.grid-page,.detail-layout{max-width:var(--page);margin:0 auto;padding-inline:var(--pad)}
 .site-header-wrap{position:sticky;top:0;z-index:10;background:var(--bg);margin-bottom:1rem}
 .site-header-wrap,.chat-container>.site-header{border-bottom:1px solid var(--rule)}
-.chat-container>.site-header{margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad)}
+.chat-container>.site-header{margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);background:var(--bg)}
 .site-header{padding-block:1rem}
 /* Each tab carries a square of its own colour, hollow until it is the
    current one. "Theme" is the fifth item with the fifth flavour, Grape:
@@ -72,6 +75,17 @@ button{font:inherit;color:inherit;cursor:pointer}
    the eye puts the centre. It is removed on the first message. */
 .chat-hero{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:14vh;text-align:center}
 .messages-list{flex:none}
+/* The collision is painted across the whole window, behind the page, and
+   does not scroll. Once a conversation starts it stays, fainter. */
+.collision{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.chat-container,.grid-page.not-found{position:relative;z-index:1}
+.collision{transition:opacity .4s}
+.collision.is-behind{opacity:.4}
+.message.received{background:var(--bg)}
+/* The + cursor is the only hint that a click does something here. */
+body:has(.not-found){cursor:crosshair}
+.not-found{min-height:70vh;user-select:none}
+.collision-count{margin-top:.6rem;font-family:var(--sans);font-size:.85rem}
 /* Headline spacing rule: every headline has line-height 1.1, so a g or p on
    one line cannot reach a d or l on the next, and a bottom margin in em, so
    the gap to the text below grows with the headline. Checked with
@@ -79,7 +93,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero-title{margin:0 0 .12em;font:400 clamp(3.4rem,11vw,7.5rem)/1.1 var(--serif);letter-spacing:-.045em}
 .hero-sub{max-width:36rem;margin:1.2rem auto 1.6rem;color:var(--dim);font-size:1.1rem}
 .suggestion-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}
-.chip{padding:.5rem .9rem;background:none;border:2px solid var(--fg);color:var(--fg);font-weight:600}
+.chip{padding:.5rem .9rem;background:var(--bg);border:2px solid var(--fg);color:var(--fg);font-weight:600}
 .messages-list,.message-form,.footer{width:100%;max-width:48rem;margin-inline:auto}
 .messages-list{display:flex;flex-direction:column;gap:.7rem;margin-block:0;padding:0;list-style:none}
 .message{max-width:min(44rem,88%);padding:.8rem 1rem}
@@ -125,6 +139,15 @@ button{font:inherit;color:inherit;cursor:pointer}
   .about-page .detail-main p.about-links{margin-top:auto;font-size:.95rem}
 }
 .about-page .detail-main p{margin:0 0 .75em}
+/* The portrait hangs at the right of the header, out of the flow, so the
+   title and the line under it stay where Blog and Builds have them. On a
+   phone it sits under them, centred. */
+.about-page .grid-page-header{position:relative}
+.about-portrait{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:7rem;height:7rem;border:2px solid var(--fg);box-shadow:6px 6px 0 rgba(var(--c),.45);image-rendering:pixelated}
+@media (max-width:860px){
+  .about-portrait{position:static;transform:none;display:block;width:5.5rem;height:5.5rem;margin:1.4rem auto 0}
+  .about-page .grid-page-header{margin-bottom:2rem}
+}
 .about-links{margin-top:1.75rem;padding-top:1rem;border-top:1px solid var(--rule);font-family:var(--sans);font-size:.95rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
 .grid-page-header{margin:2.5rem 0 3.5rem;text-align:center}
 .grid-page-header h1{margin:0 0 .3em;font:400 clamp(2.6rem,6vw,4.4rem)/1.1 var(--serif);letter-spacing:-.03em}
@@ -144,6 +167,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card-footer a{position:relative;z-index:1;text-decoration:none}
 .card-footer a:hover{text-decoration:underline}
 .card-body{flex:1}
+/* A build's screenshot fills the top of its card, edge to edge. */
+.card-shot{display:block;width:calc(100% + 2.6rem);max-width:none;height:auto;aspect-ratio:16/10;margin:-1.3rem -1.3rem 0;object-fit:cover;object-position:top;border-bottom:1px solid var(--rule);background:var(--rule)}
+.grid-page-header p a{color:inherit}
 .card-excerpt{margin:.5rem 0 0;color:var(--dim);font-size:1rem}
 .card-footer{display:flex;justify-content:space-between;align-items:center;padding-top:.7rem;border-top:1px solid var(--rule);color:var(--dim);font-size:.82rem;font-weight:500}
 .card-footer-label{display:flex;gap:1rem;margin:0}
@@ -155,6 +181,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* On a wide screen the other cards are paper. */
 @media(min-width:701px){
   .card.featured{grid-column:span 2}
+  /* The row is as tall as the plain cards beside it; the featured card's
+     picture takes whatever height that leaves, so no card is stretched. */
+  .featured picture{flex:1 1 0;min-height:9rem;display:flex;margin:-1.3rem -1.3rem 0;border-bottom:1px solid var(--rule)}
+  .featured .card-shot{flex:1;width:100%;height:auto;min-height:0;margin:0;border:0;aspect-ratio:auto}
   /* Only one plate at a time: the filled card gives its up while another
      card is pointed at or focused. */
   .card-grid:has(.card:not(.featured):hover) .featured,.card-grid:has(.card:not(.featured):focus-within) .featured{box-shadow:none}
@@ -259,3 +289,15 @@ button{font:inherit;color:inherit;cursor:pointer}
   .cv-subsection>h3+p{break-after:avoid-page}
   .detail-main p,.detail-main blockquote{orphans:2;widows:2}
 }
+
+/* ── Moving between pages ── */
+/* The browser keeps the old page on screen until the new one is ready, then
+   fades the new one in over it, quickly. The whole page is one picture:
+   naming the top bar separately made some browsers paint it as a black box.
+   A browser without this just loads the page. */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation:none;mix-blend-mode:normal}
+  ::view-transition-new(root){animation:page-in .18s ease-out both;mix-blend-mode:normal}
+}
+@keyframes page-in{from{opacity:0}to{opacity:1}}

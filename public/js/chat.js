@@ -30,7 +30,7 @@ function typeMessage(element, message) {
 function extractLinks(text) {
   var urlRegex = /(https?:\/\/[^\s)]+)/g;
   var matches = text.match(urlRegex);
-  return matches && matches.length > 0 ? matches[0] : '';
+  return matches && matches.length > 0 ? matches[0].replace(/[.,;:!?]+$/, '') : '';
 }
 
 function appendMessage(role, text) {
@@ -53,7 +53,7 @@ function appendMessage(role, text) {
     var link = extractLinks(text);
     if (link) {
       var escaped = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-      contentEl.innerHTML = escaped.replace(link, '<a href="' + link + '" target="_blank" rel="noopener">' + link + '</a>');
+      contentEl.innerHTML = escaped.replace(link, '<a href="' + link + '" target="_blank" rel="noopener">' + link.replace(/^https?:\/\/(www\.)?/, '') + '</a>');
     } else {
       typeMessage(contentEl, text);
     }
@@ -85,6 +85,7 @@ function sendMessage(message) {
 
   appendMessage('user', message);
   chatHistory.push({ role: 'user', content: message });
+  if (window.fireCollision) window.fireCollision();
 
   var thinkingEl = appendThinking();
 

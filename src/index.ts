@@ -2,7 +2,8 @@ import { Hono } from "hono";
 import type { Env } from "./types";
 import { chatHandler } from "./routes/chat";
 import { cvHandler } from "./routes/cv";
-import { blogListHandler, blogDetailHandler } from "./routes/blog";
+import { blogListHandler, blogDetailHandler, blogFeedHandler } from "./routes/blog";
+import { notFoundPage } from "./lib/html";
 import { vibeHandler } from "./routes/vibe";
 import { aboutHandler } from "./routes/about";
 
@@ -27,6 +28,7 @@ app.use("*", async (c, next) => {
 app.post("/api/chat", chatHandler);
 app.get("/cv", cvHandler);
 app.get("/blog", blogListHandler);
+app.get("/blog/rss.xml", blogFeedHandler);
 app.get("/blog/:slug", blogDetailHandler);
 app.get("/about", aboutHandler);
 app.get("/builds", vibeHandler);
@@ -34,6 +36,9 @@ app.get("/builds", vibeHandler);
 app.get("/vibe-coding", (c) => c.redirect("/builds", 301));
 
 // Everything else falls through to static assets (public/)
-app.get("*", (c) => c.env.ASSETS.fetch(c.req.raw));
+app.get("*", async (c) => {
+  const res = await c.env.ASSETS.fetch(c.req.raw);
+  return res.status === 404 ? c.html(notFoundPage(), 404) : res;
+});
 
 export default app;

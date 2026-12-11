@@ -1,5 +1,11 @@
 type LayoutOptions = {
   title?: string;
+  /** One sentence for search results and link previews. */
+  description?: string;
+  /** The title a link preview shows; the tab title stays short. */
+  shareTitle?: string;
+  /** Extra tags for <head>. */
+  head?: string;
   js?: string[];
   inlineScript?: string;
 };
@@ -44,11 +50,19 @@ export function siteNav(current: NavPage, wrapAttrs = ""): string {
   </nav></header></div>`;
 }
 
-/* Runs before first paint so a stored dark theme never flashes light. */
-const THEME_BOOT = `try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark-theme')}catch(e){}`;
+export const SITE_DESCRIPTION = "Diogo de Bastos: a physicist who builds software in Lisbon.";
+
+/* Runs before first paint so a stored dark theme never flashes light. It
+   also sets the colour-scheme tag: the browser reads that tag before any
+   stylesheet arrives, and uses it for the blank frame it shows between two
+   pages. Without it a browser in dark mode flashes dark on the light site. */
+const THEME_BOOT = `try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark-theme');document.querySelector('meta[name=color-scheme]').content='dark'}}catch(e){}`;
 
 export function layout(body: string, opts: LayoutOptions = {}): string {
   const title = opts.title ?? "db";
+  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  const description = esc(opts.description ?? SITE_DESCRIPTION);
+  const shareTitle = esc(opts.shareTitle ?? "Diogo de Bastos");
   const jsScripts = (opts.js ?? [])
     .map((src) => `<script src="${src}"></script>`)
     .join("\n    ");
@@ -61,11 +75,19 @@ export function layout(body: string, opts: LayoutOptions = {}): string {
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>${title}</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="preload" href="/fonts/eb-garamond-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/css/site.css?v=18">
+    <meta name="color-scheme" content="light">
+    <style>html{background:#fff}html.dark-theme{background:#1b1c1e}</style>
     <script>${THEME_BOOT}</script>
+    <title>${title}</title>
+    <meta name="description" content="${description}">
+    <meta property="og:title" content="${shareTitle}">
+    <meta property="og:description" content="${description}">
+    <meta property="og:image" content="https://diogodebastos.com/og.png">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">${opts.head ? "\n    " + opts.head : ""}
+    <link rel="preload" href="/fonts/eb-garamond-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/site.css?v=33">
 </head>
 <body>
     ${body}
@@ -98,4 +120,23 @@ ${siteNav(opts.navPage, opts.navAttrs)}
         ${opts.contentHtml}
     </div>
 </div>`;
+}
+
+/* Shown for any address that is neither a page nor a file. */
+export function notFoundPage(): string {
+  const body = `
+<canvas id="collision" class="collision" data-game aria-hidden="true"></canvas>
+${siteNav("chat").replace(' is-current"', '"').replace(' aria-current="page"', "")}
+<div class="grid-page not-found">
+  <header class="grid-page-header">
+    <h1>Not here.</h1>
+    <p>Nothing lives at this address.</p>
+    <p class="collision-count" id="collision-count" aria-live="polite">0 collisions. New supersymmetric particles: 0.</p>
+  </header>
+</div>`;
+  return layout(body, {
+    title: "db-404",
+    js: ["/js/theme.js?v=3", "/js/collision.js?v=11"],
+    inlineScript: `if (typeof initTheme === 'function') initTheme('theme-toggle');`,
+  });
 }

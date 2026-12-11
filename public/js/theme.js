@@ -28,6 +28,8 @@ function initTheme(buttonId) {
   button.addEventListener('click', function () {
     var isDark = document.documentElement.classList.toggle('dark-theme');
     try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+    var scheme = document.querySelector('meta[name=color-scheme]');
+    if (scheme) scheme.content = isDark ? 'dark' : 'light';
     updateButton();
   });
 

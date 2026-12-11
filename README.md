@@ -22,6 +22,7 @@ Ported from a Django/Vercel stack to a lightweight Hono + TypeScript worker with
 | `GET /cv` | CV page with sidebar TOC, dark mode, PDF download |
 | `GET /blog` | Blog post listing |
 | `GET /blog/:slug` | Blog post detail with TOC and dark mode |
+| `GET /blog/rss.xml` | Blog feed |
 | `GET /about` | About page, links to the CV |
 | `GET /builds` | Builds (`/vibe-coding` redirects here) |
 

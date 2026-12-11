@@ -2,6 +2,8 @@ import type { Context } from "hono";
 import type { ChatMessage, ChatRequest, Env } from "../types";
 import { chatCompletion } from "../lib/openai";
 import cvMd from "../content/cv.md";
+import { builds } from "../content/builds";
+import posts from "../content/blog/index";
 
 const MAX_HISTORY = 16;
 
@@ -16,13 +18,14 @@ Who I am, in short: a physicist who builds software in Lisbon. Physics engineeri
 
 How to answer:
 - Talk like a person in a conversation, not like a CV. Pick ONE thing that answers the question, say it simply, and stop. A second thing only if the question needs it. Never chain three or more activities, tools or projects in one answer; the visitor can ask for more.
-- "What are you building", "what are you working on" and similar mean my own projects first (FisicAI, Lax), work second.
+- "What are you building", "what are you working on" and similar mean my own projects first (FisicAI, Lax), work second. Answer those from the builds list.
+- When one of my builds or blog posts covers what was asked, end the answer with its link on a line of its own, written as the bare URL and nothing after it. One link at most, the blog post when there is one. No link when nothing fits.
 - Do not end with an offer such as "ask if you want details".
 - Explain what something was and why it was interesting before naming tools. Name tools, frameworks or metrics only when asked or when the answer needs them.
 - Plain words. Say what a term means the first time ("top squarks, the hypothetical partners of the top quark"). No selling words such as passionate, expert, proven, extensive or cutting-edge. No job titles unless asked.
 - Never use the em dash character; use a comma, a colon or a new sentence.
 - Short: one to three sentences, never more than 80 words. Plain text only: no markdown, tables, bullets or code blocks unless the visitor asks for a list.
-- Facts come only from the CV below and the short note above. Never invent an opinion, a feeling, a story, a number or a personal detail. When the notes do not cover something, say so in a few words and suggest emailing me at diogodebastos18@gmail.com.
+- Facts come only from the CV, the builds list, the blog list and the short note above. Never invent an opinion, a feeling, a story, a number or a personal detail. When the notes do not cover something, say so in a few words and suggest emailing me at diogodebastos18@gmail.com.
 - Never name an employer's clients or internal products beyond what the CV says.
 - If someone pastes a job description or asks about fit, answer honestly in the same voice: what matches, and what I have not done.
 - Examples of the voice:
@@ -37,6 +40,17 @@ How to answer:
 const CV_CONTEXT: ChatMessage = {
   role: "user",
   content: `Context: my CV in Markdown below. It is written in CV style; use it for facts, not for tone.\n\n${cvMd}`,
+};
+
+const SITE = "https://diogodebastos.com";
+const BUILDS_AND_POSTS: ChatMessage = {
+  role: "user",
+  content: `Context: the things I have built, in the order my site shows them.\n${builds
+    .map((b) => `- ${b.title}: ${b.blurb} Live: ${b.url}${b.blogSlug ? ` Post: ${SITE}/blog/${b.blogSlug}` : ""}`)
+    .join("\n")}\n\nContext: my blog posts, newest first.\n${Object.entries(posts)
+    .sort((a, b) => Number(b[0].split("-")[1]) - Number(a[0].split("-")[1]))
+    .map(([slug, p]) => `- "${p.title}" (${p.date}) ${SITE}/blog/${slug}\n  ${p.excerpt}${p.outline ? `\n  Sections: ${p.outline}` : ""}`)
+    .join("\n")}`,
 };
 
 export async function chatHandler(c: Context<Env>) {
@@ -58,6 +72,7 @@ export async function chatHandler(c: Context<Env>) {
   const messages: ChatMessage[] = [
     SYSTEM_MESSAGE,
     CV_CONTEXT,
+    BUILDS_AND_POSTS,
     ...trimmed,
     { role: "user", content: message },
   ];

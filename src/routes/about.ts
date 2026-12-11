@@ -24,6 +24,7 @@ ${siteNav("about")}
   <header class="grid-page-header">
     <h1>About</h1>
     <p>I'm a physicist who builds software in Lisbon.</p>
+    <img class="about-portrait" src="/images/portrait.svg?v=2" alt="Pixel portrait of Diogo in the colours of this site" width="112" height="112">
   </header>
   <div class="detail-main">${ABOUT_HTML}</div>
 </div>`;
@@ -31,7 +32,8 @@ ${siteNav("about")}
   return c.html(
     layout(body, {
       title: "db-about",
-      js: ["/js/theme.js?v=2"],
+      description: "Diogo de Bastos: a physicist who builds software in Lisbon. Physics in Coimbra, a Ph.D. at CERN, now AI agents.",
+      js: ["/js/theme.js?v=3"],
       inlineScript: `if (typeof initTheme === 'function') initTheme('theme-toggle');`,
     }),
   );
