@@ -15,7 +15,7 @@ export async function chatCompletion(
       Authorization: `Bearer ${apiKey}`,
     },
     body: JSON.stringify({
-      model: "gpt-5-mini",
+      model: "gpt-6-luna",
       reasoning_effort: "low",
       messages,
       max_completion_tokens: 800,
