@@ -97,6 +97,14 @@ body:has(.not-found){cursor:crosshair}
 .message{max-width:min(44rem,88%);padding:.8rem 1rem}
 .message.sent{align-self:flex-end;background:rgb(var(--c));border:2px solid var(--fg);color:var(--on);font-weight:600}
 .message.received{align-self:flex-start;border-left:2px solid rgb(var(--c))}
+/* Equations in a reply: MathML, drawn by the browser with a maths font it already has. */
+math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Noto Sans Math",math;font-size:1.05em;font-style:normal;font-weight:400;line-height:normal;letter-spacing:normal}
+.eq{display:flex;max-width:100%;margin-block:.7rem;overflow-x:auto;overflow-y:hidden;padding-block:.2rem}
+.eq math{flex:none;margin-inline:auto;font-size:1.1em}
+/* Rows of a broken equation line up after the equals sign. */
+.tml-right{text-align:right;text-align:-webkit-right}
+.tml-left{text-align:left;text-align:-webkit-left}
+mtable.tml-jot>mtr>mtd{padding-block:.7ex}
 .thinking-text{color:var(--dim)}
 /* Waiting for an answer: three dots tick in. Only a clip changes, in four
    steps, so nothing is laid out again. */

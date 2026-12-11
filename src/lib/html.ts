@@ -87,7 +87,7 @@ export function layout(body: string, opts: LayoutOptions = {}): string {
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">${opts.head ? "\n    " + opts.head : ""}
     <link rel="preload" href="/fonts/eb-garamond-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/css/site.css?v=35">
+    <link rel="stylesheet" href="/css/site.css?v=37">
 </head>
 <body>
     ${body}

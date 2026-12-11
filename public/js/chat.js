@@ -33,7 +33,7 @@ function extractLinks(text) {
   return matches && matches.length > 0 ? matches[0].replace(/[.,;:!?]+$/, '') : '';
 }
 
-function appendMessage(role, text) {
+function appendMessage(role, text, html) {
   var li = document.createElement('li');
   var cssClass = role === 'user' ? 'sent' : 'received';
   var contentClass = role === 'user' ? 'message-content-USER' : 'message-content-AI';
@@ -49,7 +49,11 @@ function appendMessage(role, text) {
 
   var contentEl = li.querySelector('.bubble-text');
 
-  if (role === 'assistant') {
+  if (role === 'assistant' && html) {
+    // A reply with equations: the server sends it ready, maths as MathML.
+    contentEl.innerHTML = html;
+    messagesBox.scrollTop = messagesBox.scrollHeight;
+  } else if (role === 'assistant') {
     var link = extractLinks(text);
     if (link) {
       var escaped = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -101,7 +105,7 @@ function sendMessage(message) {
     .then(function (data) {
       thinkingEl.remove();
       var response = (data.response || '').replace(/^\s+/, '');
-      appendMessage('assistant', response);
+      appendMessage('assistant', response, data.html);
       chatHistory.push({ role: 'assistant', content: response });
     })
     .catch(function () {
