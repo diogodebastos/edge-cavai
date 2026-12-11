@@ -30,7 +30,7 @@ h1{margin:0;padding:150px 0 0 90px;font:400 150px/1.05 G,serif;letter-spacing:-.
 p{margin:26px 0 0 96px;font:400 40px/1.2 G,serif;color:#6e6e73}
 div{position:absolute;left:0;bottom:0;display:flex;width:1200px;height:90px}
 i{flex:1}
-</style><h1>Diogo de Bastos</h1><p>A physicist who builds software in Lisbon.</p>
+</style><h1>Diogo de Bastos</h1><p>A physicist who plays with intelligent machines, in Lisbon.</p>
 <div>${colours.map((c) => `<i style="background:${c}"></i>`).join("")}</div>`;
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "og-"));

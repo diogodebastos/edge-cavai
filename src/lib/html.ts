@@ -50,7 +50,7 @@ export function siteNav(current: NavPage, wrapAttrs = ""): string {
   </nav></header></div>`;
 }
 
-export const SITE_DESCRIPTION = "Diogo de Bastos: a physicist who builds software in Lisbon.";
+export const SITE_DESCRIPTION = "Diogo de Bastos: a physicist who plays with intelligent machines, in Lisbon.";
 
 /* Runs before first paint so a stored dark theme never flashes light. It
    also sets the colour-scheme tag: the browser reads that tag before any

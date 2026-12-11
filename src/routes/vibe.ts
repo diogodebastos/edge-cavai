@@ -35,7 +35,7 @@ ${siteNav("builds")}
 <div class="grid-page">
   <section class="grid-page-header">
     <h1>Builds</h1>
-    <p>Things made fast.</p>
+    <p>Things done quick.</p>
   </section>
 
   <div class="card-grid">
