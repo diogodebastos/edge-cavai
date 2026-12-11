@@ -3,7 +3,7 @@
    the middle, dashed neutral ones that fly straight.
    Home: nothing until the first message is sent; then one event, different
    every time, draws itself out once behind the conversation. 404 page (data-game): a click collides at that point and a counter
-   appears. It is not announced: the page just says nothing lives there.
+   is kept. It is not announced: the + cursor is the only hint.
    Nothing runs while the page is idle. No library. */
 (function () {
   var canvas = document.getElementById('collision');
@@ -137,7 +137,7 @@
       if (e.target.closest && e.target.closest('a,button')) return;
       collide(e.clientX, e.clientY);
       count++;
-      if (counter) counter.textContent = count + (count === 1 ? ' collision' : ' collisions') + '. New supersymmetric particles: 0.';
+      if (counter) counter.textContent = count + (count === 1 ? ' collision' : ' collisions') + '. New supersymmetric particles found: 0.';
     });
   } else {
     // The landing page stays clean. chat.js calls this on every message; the

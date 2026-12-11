@@ -83,7 +83,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* The + cursor is the only hint that a click does something here. */
 body:has(.not-found){cursor:crosshair}
 .not-found{min-height:70vh;user-select:none}
-.collision-count{margin-top:.6rem;font-family:var(--sans);font-size:.85rem}
+.collision-count{font-family:var(--sans);font-size:.85rem}
 /* Headline spacing rule: every headline has line-height 1.1, so a g or p on
    one line cannot reach a d or l on the next, and a bottom margin in em, so
    the gap to the text below grows with the headline. Checked with

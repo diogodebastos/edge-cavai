@@ -87,7 +87,7 @@ export function layout(body: string, opts: LayoutOptions = {}): string {
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">${opts.head ? "\n    " + opts.head : ""}
     <link rel="preload" href="/fonts/eb-garamond-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/css/site.css?v=34">
+    <link rel="stylesheet" href="/css/site.css?v=35">
 </head>
 <body>
     ${body}
@@ -130,13 +130,12 @@ ${siteNav("chat").replace(' is-current"', '"').replace(' aria-current="page"', "
 <div class="grid-page not-found">
   <header class="grid-page-header">
     <h1>Not here.</h1>
-    <p>Nothing lives at this address.</p>
-    <p class="collision-count" id="collision-count" aria-live="polite">0 collisions. New supersymmetric particles: 0.</p>
+    <p class="collision-count" id="collision-count" aria-live="polite">0 collisions. New supersymmetric particles found: 0.</p>
   </header>
 </div>`;
   return layout(body, {
     title: "db-404",
-    js: ["/js/theme.js?v=3", "/js/collision.js?v=12"],
+    js: ["/js/theme.js?v=3", "/js/collision.js?v=13"],
     inlineScript: `if (typeof initTheme === 'function') initTheme('theme-toggle');`,
   });
 }
