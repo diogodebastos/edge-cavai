@@ -104,9 +104,15 @@
   }
   function redraw() { if (!raf) raf = requestAnimationFrame(frame); }
 
+  /* The canvas is as tall as the window has ever been at this width. On a
+     phone the window shrinks while the keyboard is open; the drawing must
+     not shrink or move with it. */
   function size() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = window.innerWidth; h = window.innerHeight;
+    var w1 = window.innerWidth, h1 = Math.max(w1 === w ? h : 0, window.innerHeight); // a new width starts over
+    if (w1 === w && h1 === h) return; // nothing to do, and resizing would wipe the drawing
+    w = w1; h = h1;
+    canvas.style.height = h + 'px';
     canvas.width = w * dpr; canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
@@ -119,17 +125,9 @@
     redraw();
   }
 
-  /* Home: where the collision happens. */
-  function home() {
-    var title = document.querySelector('.hero-title');
-    if (title && title.offsetParent) {
-      // In the gap between the headline and the line under it.
-      var r = title.getBoundingClientRect(), sub = document.querySelector('.hero-sub');
-      var below = sub ? sub.getBoundingClientRect().top : r.bottom;
-      return [r.left + r.width / 2, (r.bottom + below) / 2];
-    }
-    return [w / 2, h * 0.42];
-  }
+  /* Home: the collision happens in the middle of the window, a little above
+     centre, on any screen. */
+  function home() { return [w / 2, h * 0.43]; }
 
   size();
   if (game) {
@@ -141,12 +139,13 @@
     });
   } else {
     // The landing page stays clean. chat.js calls this on every message; the
-    // first one collides, at the point between the greeting and the line
-    // under it (measured now, while they are still on the page).
-    var at = home(), fired = false;
+    // first one collides.
+    var fired = false;
     window.fireCollision = function () {
       if (fired) return;
       fired = true;
+      size(); // the keyboard may be open: keep the full height
+      var at = home();
       collide(at[0], at[1]);
     };
   }
@@ -157,7 +156,8 @@
     resizeTimer = setTimeout(function () {
       var w0 = w, h0 = h;
       size();
-      if (!game) { var title = document.querySelector('.hero-title'); if (title && title.offsetParent) at = home(); else at = [at[0] / w0 * w, at[1] / h0 * h]; if (events[0]) { events[0].x = at[0]; events[0].y = at[1]; } }
+      if (w === w0 && h === h0) return; // only the keyboard opened or closed
+      if (!game && events[0]) { var at = home(); events[0].x = at[0]; events[0].y = at[1]; }
       for (var i = 0; i < events.length; i++) build(events[i]);
       redraw();
     }, 120);
