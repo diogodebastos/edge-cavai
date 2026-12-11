@@ -43,7 +43,7 @@
        blue        electrons: curved and short, they stop in the calorimeter
        orange      photons: neutral, so straight and dashed
        strawberry  muons: nearly straight, all the way out
-       grape       missing energy: where something left unseen
+       grape       missing energy: computed, the imbalance of everything else
      Soft particles that curl up near the collision stay grey.
      There are fewer hadrons than in a real event, so every kind shows. */
   var LOOK = {
@@ -55,27 +55,70 @@
     soft: { c: '128,128,134', a: 0.28, w: 1 }
   };
 
+  /* Momentum is conserved in the plane of the page, as it is across the beam
+     in a real collision. Every particle gets a transverse momentum (in GeV);
+     the first jet, the leptons and sometimes an unseen particle are thrown at
+     random, and the second jet is whatever recoils against all of them, so
+     the whole event sums to zero. The dashed grape line is then not thrown
+     at all: it is minus the sum of what can be seen, and it is only drawn
+     when that sum is clearly not zero. */
+  var BEND = 0.07;      // radius of a track, in screen sizes per GeV: stiffer when faster
+  var MET_MIN = 15;     // GeV of imbalance before missing energy is drawn
+  var MET_LEN = 0.004;  // its length, in screen sizes per GeV
+
   function build(ev) {
-    var rng = rngFrom(ev.seed), size = Math.max(w, h), i, j;
+    var rng = rngFrom(ev.seed), size = Math.max(w, h), i;
     ev.tracks = [];
     var gauss = function () { return rng() + rng() + rng() - 1.5; };
     var any = function () { return rng() * Math.PI * 2; };
-    /* Two jets roughly back to back: a few hadrons and a photon or two each. */
+    var seen = [], sx = 0, sy = 0; // sx, sy: the momentum thrown so far
+    var add = function (kind, a, pt) {
+      seen.push({ kind: kind, a: a, pt: pt });
+      sx += Math.cos(a) * pt; sy += Math.sin(a) * pt;
+    };
+
+    /* The first jet: a few hadrons and a photon or two around one direction. */
     var first = any();
-    var jets = [first, first + Math.PI + gauss() * 0.5];
-    for (j = 0; j < 2; j++) {
-      var n = 3 + Math.floor(rng() * 2);
-      for (i = 0; i < n; i++) track(ev, jets[j] + gauss() * 0.16, size * (0.5 + rng() * 3), Math.PI * 0.9, 'hadron', rng);
-      var g = 1 + Math.floor(rng() * 2);
-      for (i = 0; i < g; i++) track(ev, jets[j] + gauss() * 0.22, 0, 1, 'photon', rng);
-    }
+    var n = 3 + Math.floor(rng() * 2), g = 1 + Math.floor(rng() * 2);
+    for (i = 0; i < n; i++) add('hadron', first + gauss() * 0.16, 8 + rng() * 32);
+    for (i = 0; i < g; i++) add('photon', first + gauss() * 0.22, 5 + rng() * 20);
     var e = 1 + Math.floor(rng() * 2);
-    for (i = 0; i < e; i++) track(ev, any(), size * (0.4 + rng()), Math.PI, 'electron', rng, size * (0.2 + rng() * 0.08));
+    for (i = 0; i < e; i++) add('electron', any(), 15 + rng() * 25);
     var mu = 1 + Math.floor(rng() * 2);
-    for (i = 0; i < mu; i++) track(ev, any(), size * 8, 1, 'muon', rng);
-    if (rng() < 0.6) track(ev, any(), 0, 1, 'missing', rng, size * (0.25 + rng() * 0.2));
+    for (i = 0; i < mu; i++) add('muon', any(), 15 + rng() * 30);
     var soft = 2 + Math.floor(rng() * 3);
-    for (i = 0; i < soft; i++) track(ev, any(), size * (0.02 + rng() * 0.05), Math.PI * (2 + rng() * 4), 'soft', rng);
+    for (i = 0; i < soft; i++) add('soft', any(), 0.3 + rng() * 0.7);
+    /* Sometimes something leaves unseen (a neutrino, say). It carries
+       momentum like the rest but is never drawn. */
+    if (rng() < 0.6) { var ia = any(), ip = 30 + rng() * 60; sx += Math.cos(ia) * ip; sy += Math.sin(ia) * ip; }
+
+    /* The second jet recoils against everything above: its pieces are spread
+       around one direction, then turned and scaled together so the event's
+       total is exactly zero. */
+    var recoil = [], rx = 0, ry = 0;
+    n = 3 + Math.floor(rng() * 2); g = 1 + Math.floor(rng() * 2);
+    for (i = 0; i < n + g; i++) {
+      var piece = { kind: i < n ? 'hadron' : 'photon', a: gauss() * (i < n ? 0.16 : 0.22), pt: i < n ? 8 + rng() * 32 : 5 + rng() * 20 };
+      recoil.push(piece); rx += Math.cos(piece.a) * piece.pt; ry += Math.sin(piece.a) * piece.pt;
+    }
+    var turn = Math.atan2(-sy, -sx) - Math.atan2(ry, rx), scale = Math.sqrt((sx * sx + sy * sy) / (rx * rx + ry * ry));
+    for (i = 0; i < recoil.length; i++) seen.push({ kind: recoil[i].kind, a: recoil[i].a + turn, pt: recoil[i].pt * scale });
+
+    /* Draw what can be seen, and add it up. */
+    var vx = 0, vy = 0;
+    for (i = 0; i < seen.length; i++) {
+      var p = seen[i], r = size * BEND * p.pt;
+      vx += Math.cos(p.a) * p.pt; vy += Math.sin(p.a) * p.pt;
+      if (p.kind === 'hadron') track(ev, p.a, r, Math.PI * 0.9, 'hadron', rng);
+      else if (p.kind === 'photon') track(ev, p.a, 0, 1, 'photon', rng);
+      else if (p.kind === 'electron') track(ev, p.a, r, Math.PI, 'electron', rng, size * (0.2 + rng() * 0.08));
+      else if (p.kind === 'muon') track(ev, p.a, r, 1, 'muon', rng);
+      else track(ev, p.a, r, Math.PI * (2 + rng() * 4), 'soft', rng);
+    }
+    /* Missing energy: what it takes to balance the visible tracks. */
+    var met = Math.sqrt(vx * vx + vy * vy);
+    ev.seen = seen; ev.met = met;
+    if (met > MET_MIN) track(ev, Math.atan2(-vy, -vx), 0, 1, 'missing', rng, size * MET_LEN * met);
   }
 
   function drawEvent(ev, f) {
