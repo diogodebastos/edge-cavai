@@ -1,8 +1,8 @@
 /* Particle collisions drawn the way an event display shows them: jets of
    charged tracks that bend in the magnet, a few soft ones that curl up near
    the middle, dashed neutral ones that fly straight.
-   Home: one new event on every load, drawn out once; it fades back when a
-   conversation starts. 404 page (data-game): a click collides at that point and a counter
+   Home: nothing until the first message is sent; then one event, different
+   every time, draws itself out once behind the conversation. 404 page (data-game): a click collides at that point and a counter
    appears. It is not announced: the page just says nothing lives there.
    Nothing runs while the page is idle. No library. */
 (function () {
@@ -140,11 +140,15 @@
       if (counter) counter.textContent = count + (count === 1 ? ' collision' : ' collisions') + '. New supersymmetric particles: 0.';
     });
   } else {
-    var at = home();
-    collide(at[0], at[1]);
-    // chat.js calls this when a message is sent: the same event stays where
-    // it is and goes fainter behind the conversation.
-    window.fireCollision = function () { canvas.classList.add('is-behind'); };
+    // The landing page stays clean. chat.js calls this on every message; the
+    // first one collides, at the point between the greeting and the line
+    // under it (measured now, while they are still on the page).
+    var at = home(), fired = false;
+    window.fireCollision = function () {
+      if (fired) return;
+      fired = true;
+      collide(at[0], at[1]);
+    };
   }
 
   var resizeTimer;
@@ -153,7 +157,7 @@
     resizeTimer = setTimeout(function () {
       var w0 = w, h0 = h;
       size();
-      if (!game && events[0]) { var title = document.querySelector('.hero-title'); if (title && title.offsetParent) at = home(); else at = [at[0] / w0 * w, at[1] / h0 * h]; events[0].x = at[0]; events[0].y = at[1]; }
+      if (!game) { var title = document.querySelector('.hero-title'); if (title && title.offsetParent) at = home(); else at = [at[0] / w0 * w, at[1] / h0 * h]; if (events[0]) { events[0].x = at[0]; events[0].y = at[1]; } }
       for (var i = 0; i < events.length; i++) build(events[i]);
       redraw();
     }, 120);

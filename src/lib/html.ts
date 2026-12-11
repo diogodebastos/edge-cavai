@@ -87,7 +87,7 @@ export function layout(body: string, opts: LayoutOptions = {}): string {
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">${opts.head ? "\n    " + opts.head : ""}
     <link rel="preload" href="/fonts/eb-garamond-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/css/site.css?v=33">
+    <link rel="stylesheet" href="/css/site.css?v=34">
 </head>
 <body>
     ${body}
@@ -136,7 +136,7 @@ ${siteNav("chat").replace(' is-current"', '"').replace(' aria-current="page"', "
 </div>`;
   return layout(body, {
     title: "db-404",
-    js: ["/js/theme.js?v=3", "/js/collision.js?v=11"],
+    js: ["/js/theme.js?v=3", "/js/collision.js?v=12"],
     inlineScript: `if (typeof initTheme === 'function') initTheme('theme-toggle');`,
   });
 }

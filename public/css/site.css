@@ -76,11 +76,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .chat-hero{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:14vh;text-align:center}
 .messages-list{flex:none}
 /* The collision is painted across the whole window, behind the page, and
-   does not scroll. Once a conversation starts it stays, fainter. */
+   does not scroll. */
 .collision{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .chat-container,.grid-page.not-found{position:relative;z-index:1}
-.collision{transition:opacity .4s}
-.collision.is-behind{opacity:.4}
 .message.received{background:var(--bg)}
 /* The + cursor is the only hint that a click does something here. */
 body:has(.not-found){cursor:crosshair}
