@@ -96,7 +96,8 @@ function sendMessage(message) {
   fetch('/api/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message: message, history: chatHistory.slice(0, -1) }),
+    // The width lets the server break long equations to fit this screen.
+    body: JSON.stringify({ message: message, history: chatHistory.slice(0, -1), width: messagesList.clientWidth }),
   })
     .then(function (res) {
       if (!res.ok) throw new Error('Request failed (' + res.status + ')');

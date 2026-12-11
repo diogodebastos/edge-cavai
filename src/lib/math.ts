@@ -48,12 +48,10 @@ function width(tex: string): number {
   return plain(base) + scripts;
 }
 
-const LINE = 17; // glyphs that fit on a phone
+const PHONE = 17; // glyphs that fit on a phone
+let LINE = PHONE;
 const OPENERS = "=+-({[&^_,";
 
-// MathML does not wrap, so a long equation would run off a phone. This breaks
-// it before a plus or minus sign that is not inside brackets, and lines the
-// rows up after the equals sign.
 // Where a formula can be cut: before a plus or minus sign no deeper than
 // `maxDepth` brackets in, and where its first top-level equals sign is.
 function scan(src: string, maxDepth: number): { cuts: number[]; eq: number } {
@@ -95,39 +93,18 @@ function split(src: string, maxDepth: number): string[] {
   return out.filter((t) => t.trim());
 }
 
-function breakLong(tex: string): string {
-  let src = tex.trim();
-  const aligned = src.match(/^\\begin\{aligned\}([\s\S]*)\\end\{aligned\}\s*([.,;]?)$/);
-  if (aligned) {
-    const rows = (aligned[1] ?? "").split(/\\\\/);
-    if (rows.some((r) => (r.match(/&/g) ?? []).length > 1)) {
-      // Equations side by side (Maxwell's four, say): one per row instead,
-      // so they fit a phone.
-      const single = rows.flatMap((r) => {
-        const cells = r.split("&");
-        const out: string[] = [];
-        for (let i = 0; i < cells.length; i += 2) {
-          const pair = cells.slice(i, i + 2).join("&").trim();
-          if (pair) out.push(pair);
-        }
-        return out;
-      });
-      return `\\begin{aligned}${single.join(" \\\\ ")}\\end{aligned}${aligned[2] ?? ""}`;
-    }
-    src = rows.join(" ").replace(/\{\}\s*&/g, " ").replace(/&/g, " ") + (aligned[2] ?? "");
-  } else if (/\\begin\{/.test(src)) {
-    return tex;
-  }
-  // Several equations on one line, spaced apart: one per row.
-  const several = src.split(/\s*\\q?quad\b\s*/).filter((t) => t.trim());
-  if (several.length > 1 && width(src) > LINE) {
-    return `\\begin{gathered}${several.join(" \\\\ ")}\\end{gathered}`;
-  }
-  if (width(src) <= LINE + 6) return src;
 
+// One equation as the rows of an aligned block: "lhs &= first terms", then
+// "&\quad more terms". Cut before a plus or minus sign that is not inside
+// brackets, so each row fits the page.
+function rowsOf(equation: string): string[] {
+  const src = equation.replace(/&/g, " ").trim();
   const eq = scan(src, 0).eq;
   const head = eq >= 0 ? src.slice(0, eq) : "";
   const body = eq >= 0 ? src.slice(eq + 1) : src;
+  const whole = eq >= 0 ? `${head} &= ${body}` : `& ${body}`;
+  if (width(src) <= LINE) return [whole];
+
   const terms: string[] = [];
   for (const t of split(body, 0)) {
     if (width(t) <= LINE) terms.push(t);
@@ -138,22 +115,65 @@ function breakLong(tex: string): string {
       terms.push(...split(loose, 1));
     }
   }
-  if (terms.length < 2) return src;
-
   const lines: string[] = [];
   let line = "";
+  let room = LINE - width(head);
   for (const t of terms) {
-    if (line && width(line) + width(t) > LINE) {
+    if (line && width(line) + width(t) > room) {
       lines.push(line);
       line = t;
+      room = LINE - 1;
     } else line += t;
   }
   if (line) lines.push(line);
-  if (lines.length < 2) return src;
-
+  if (lines.length < 2) return [whole];
   const first = eq >= 0 ? `${head} &= ${lines[0]}` : `& ${lines[0]}`;
-  const rest = lines.slice(1).map((l) => `&\\quad ${l}`);
-  return `\\begin{aligned}${[first, ...rest].join(" \\\\ ")}\\end{aligned}`;
+  return [first, ...lines.slice(1).map((l) => `&\\quad ${l}`)];
+}
+
+// MathML does not wrap, so a long equation would run off a phone. However
+// the model laid the formula out, this pulls out the separate equations and
+// breaks each one to fit.
+function breakLong(tex: string): string {
+  let src = tex.trim();
+  // Other ways of writing the same thing: a bare equation wrapper, or the
+  // align and split environments, which lay out like aligned.
+  src = src
+    .replace(/^\\begin\{(equation|multline|gather|gathered)\*?\}([\s\S]*)\\end\{\1\*?\}$/, (_, _n, body: string) =>
+      body.replace(/\\\\/g, " \\qquad ").trim(),
+    )
+    .replace(/\\(begin|end)\{(align\*?|split|alignedat)\}/g, "\\$1{aligned}")
+    .replace(/\\(nonumber|notag)\b/g, "");
+
+  const equations: string[] = [];
+  const aligned = src.match(/^\\begin\{aligned\}([\s\S]*)\\end\{aligned\}\s*([.,;]?)$/);
+  if (aligned) {
+    for (const row of (aligned[1] ?? "").split(/\\\\/)) {
+      // Equations side by side share a row: every second & starts a new one.
+      const cells = row.split("&");
+      for (let i = 0; i < cells.length; i += 2) {
+        const lhs = (cells[i] ?? "").replace(/\{\}/g, "").trim();
+        const rhs = (cells[i + 1] ?? "").trim();
+        if (!lhs && !rhs) continue;
+        // Nothing before the &, and no equals sign after it: the model was
+        // carrying the previous equation onto a new row.
+        if (!lhs && !rhs.startsWith("=") && equations.length) equations[equations.length - 1] += " " + rhs;
+        else equations.push(`${lhs} ${rhs}`);
+      }
+    }
+    if (aligned[2] && equations.length) equations[equations.length - 1] += aligned[2];
+  } else if (/\\begin\{/.test(src)) {
+    // A matrix, cases or another layout that must stay as it is.
+    return tex;
+  } else {
+    // Several equations on one line, spaced apart, or just one.
+    equations.push(...src.split(/\s*\\q?quad\b\s*/).filter((t) => t.trim()));
+    if (equations.length > 1 && width(src) <= LINE) return src;
+  }
+
+  const rows = equations.flatMap(rowsOf);
+  if (rows.length < 2) return src;
+  return `\\begin{aligned}${rows.join(" \\\\ ")}\\end{aligned}`;
 }
 
 function toMathML(tex: string, display: boolean): string {
@@ -169,8 +189,14 @@ function toMathML(tex: string, display: boolean): string {
   }
 }
 
-/** The reply as HTML when it holds maths; null when it is plain text. */
-export function renderMath(text: string): string | null {
+/**
+ * The reply as HTML when it holds maths; null when it is plain text.
+ * `listWidth` is the width of the visitor's message column in pixels, so a
+ * wide screen gets longer rows than a phone.
+ */
+export function renderMath(text: string, listWidth?: number): string | null {
+  const bubble = Math.min(704, 0.88 * (listWidth ?? 0)) - 34;
+  LINE = Math.max(PHONE, Math.min(40, Math.floor(bubble / 24)));
   MATH.lastIndex = 0;
   if (!MATH.test(text)) return null;
   MATH.lastIndex = 0;

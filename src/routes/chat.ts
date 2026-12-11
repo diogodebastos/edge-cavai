@@ -88,7 +88,7 @@ export async function chatHandler(c: Context<Env>) {
     // The prompt forbids em dashes; this makes sure none reaches the page.
     const response = raw.replace(/\s*\u2014\s*/g, ", ");
     // Equations arrive as LaTeX; the page gets them as MathML.
-    const html = renderMath(response);
+    const html = renderMath(response, typeof body.width === "number" ? body.width : undefined);
     return c.json(html ? { response, html } : { response });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Unknown error";

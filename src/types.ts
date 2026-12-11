@@ -13,6 +13,8 @@ export type ChatMessage = {
 export type ChatRequest = {
   message: string;
   history?: ChatMessage[];
+  /** Width of the visitor's message column, in pixels. */
+  width?: number;
 };
 
 export type ChatResponse = {
